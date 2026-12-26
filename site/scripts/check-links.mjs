@@ -4,7 +4,7 @@ import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const OUT = fileURLToPath(new URL("../out/", import.meta.url));
-const BASE = "/career-ops-desk";
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const walk = (d) => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
 const bad = new Set();
 let n = 0;

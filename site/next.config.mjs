@@ -1,8 +1,8 @@
-// Static export for GitHub Pages, served at /career-ops-desk/.
+// Static export for GitHub Pages, or Cloudflare.
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: "export",
-  basePath: "/career-ops-desk",
+  basePath: process.env.NEXT_PUBLIC_BASE_PATH || "",
   trailingSlash: true,
   images: { unoptimized: true },
   reactStrictMode: true,

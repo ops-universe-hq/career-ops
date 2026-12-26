@@ -1,0 +1,18 @@
+{
+  "name": "career-ops",
+  "compatibility_date": "2026-12-10",
+  "workers_dev": true,
+  "assets": {
+    "directory": "../site/out",
+    "html_handling": "force-trailing-slash"
+  },
+  "routes": [
+    {
+      "pattern": "career-ops.ankit-parekh.dev",
+      "custom_domain": true
+    }
+  ],
+  "build": {
+    "command": "cd ../site && npm install --no-audit --no-fund && npm run build"
+  }
+}

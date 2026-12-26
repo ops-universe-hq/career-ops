@@ -1,8 +1,8 @@
 import { LOCALES, DEFAULT_LOCALE, OG_LOCALE, localizePath } from "@/i18n/config";
 
 // Site-wide constants and the metadata helper every page uses.
-export const SITE_URL = "https://ankitparekh007.github.io/career-ops-desk";
-export const BASE = "/career-ops-desk";
+export const SITE_URL = "https://career-ops.ankit-parekh.dev";
+export const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
 export const REPO = "https://github.com/AnkitParekh007/career-ops-desk";
 export const SITE_NAME = "career-ops desk";
 export const VERSION = "0.1.0";
