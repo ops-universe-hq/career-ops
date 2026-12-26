@@ -1,680 +1,384 @@
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/wordmark-dark.svg"><img src="docs/wordmark-light.svg" alt="career-ops" width="250" height="56"></picture></p>
+<div align="center">
 
-<p align="center">The open-source AI job search agent.</p>
+<img src="app/icon-source.svg" width="96" alt="career-ops desk icon">
 
-<p align="center">
-  <a href="README.md">English</a> |
-  <a href="README.es.md">Español</a> |
-  <a href="README.de.md">Deutsch</a> |
-  <a href="README.fr.md">Français</a> |
-  <a href="README.pt-BR.md">Português (Brasil)</a> |
-  <a href="README.ko-KR.md">한국어</a> |
-  <a href="README.ja.md">日本語</a> |
-  <a href="README.cn.md">简体中文</a> |
-  <a href="README.zh-TW.md">繁體中文</a> |
-  <a href="README.ua.md">Українська</a> |
-  <a href="README.ru.md">Русский</a> |
-  <a href="README.pl.md">Polski</a> |
-  <a href="README.da.md">Dansk</a> |
-  <a href="README.nb.md">Norsk (bokmål)</a> |
-  <a href="README.ta.md">தமிழ்</a> |
-  <a href="README.ar.md">العربية</a> |
-  <a href="README.hi.md">हिन्दी</a> |
-  <a href="README.tr.md">Türkçe</a> |
-  <a href="README.vi.md">Tiếng Việt</a> |
-  <a href="README.id.md">Bahasa Indonesia</a>
-</p>
+# career-ops desk
 
-<details>
-<summary><strong>New in 2.0 · the career-ops Map.</strong> Your scan can now search millions of job postings from tens of thousands of companies. <em>Watch it (33&nbsp;s)</em></summary>
-<br>
+**A desktop app for [career-ops](https://github.com/career-ops-hq/career-ops). Install it, click through setup, and use career-ops without opening a terminal.**
 
-https://github.com/user-attachments/assets/17bd24de-0932-47be-be72-7e9a58c996d4
+[![desktop-build](https://github.com/AnkitParekh007/career-ops-desk/actions/workflows/desktop-build.yml/badge.svg)](https://github.com/AnkitParekh007/career-ops-desk/actions/workflows/desktop-build.yml)
+![Tauri 2](https://img.shields.io/badge/Tauri-2.13-dd7627)
+![Rust](https://img.shields.io/badge/Rust-stable-dd7627)
+![macOS | Windows](https://img.shields.io/badge/macOS%20%7C%20Windows-supported-dd7627)
+![License: MIT](https://img.shields.io/badge/license-MIT-dd7627)
 
-<p align="center">
-<strong>Search with all of us.</strong> The Map is built from <a href="employers/">a registry</a> anyone can add companies to: <a href="https://career-ops.org/map">from the web</a> or <a href="employers/README.md">by pull request</a>. Each one is reviewed before it goes&nbsp;in.<br>
-<strong>Fewer tokens.</strong> The Map's jobs reach you through the scan script, not through your agent searching the&nbsp;web.<br>
-<strong>Your CV is never sent to the&nbsp;Map.</strong>
-</p>
+**[Website & docs](https://ankitparekh007.github.io/career-ops-desk/)** · [Download](https://ankitparekh007.github.io/career-ops-desk/download/) · [Quick start](https://ankitparekh007.github.io/career-ops-desk/docs/)
 
-<p align="center">Get it: <a href="#quick-start">install career-ops below</a> and say yes when your first scan asks. · <a href="https://career-ops.org/map">Explore the Map in your&nbsp;browser</a></p>
-</details>
+<img src="docs/images/main.jpg" width="860" alt="career-ops running inside the career-ops desk window">
 
-<!-- The non-breaking spaces (&nbsp;) and word joiners (&#8288;) below decide where each line wraps on a phone. Keep them when editing. -->
+</div>
 
-<p align="center"><a href="https://github.com/santifer"><img src="docs/avatar-santifer.png" width="48" height="48" align="middle" alt="Santiago Fernández de Valderrama Aparicio"></a>&nbsp;&nbsp;Created by <a href="https://github.com/santifer"><strong>@santifer</strong></a>, with&nbsp;&nbsp;<a href="https://github.com/career-ops-hq/career-ops#builders"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/builders-stack-dark.svg"><img src="docs/builders-stack-light.svg" alt="" height="32" align="middle"></picture></a>&nbsp;&nbsp;<a href="https://github.com/career-ops-hq/career-ops#builders">900+ contributors</a></p>
+> [!NOTE]
+> This is an independent project, not an official career-ops product. The name and brand colours are pending permission from the career-ops maintainer under their [TRADEMARK.md](https://github.com/career-ops-hq/career-ops/blob/main/TRADEMARK.md). The proposal is in [career-ops Discussion #8919](https://github.com/career-ops-hq/career-ops/discussions/8919).
 
-<p align="center">
-<strong>Months of sending CVs into&nbsp;silence.</strong><br>
-So I built the filter I&nbsp;needed.
-</p>
+---
 
-<p align="center">
-<strong>740&nbsp;listings&nbsp;evaluated. 68&nbsp;applied. 12&nbsp;interviews.&nbsp;1&nbsp;offer.</strong><br>
-I was its first user. I got the&nbsp;job. Then&nbsp;I&nbsp;open-&#8288;sourced&nbsp;it.
-</p>
+## Contents
 
-<p align="center">
-Paste a job. On your machine, it tells you if it's still&nbsp;open and if it&nbsp;fits.<br>
-It tailors your CV and drafts your&nbsp;answers. <strong>You&nbsp;press&nbsp;Submit.</strong>
-</p>
+- [Why](#why)
+- [What it does](#what-it-does)
+- [Screenshots](#screenshots)
+- [Architecture](#architecture)
+  - [System overview](#system-overview)
+  - [First run](#first-run)
+  - [Every launch](#every-launch)
+  - [Process lifecycle and cleanup](#process-lifecycle-and-cleanup)
+  - [Where things live on disk](#where-things-live-on-disk)
+  - [Security model](#security-model)
+- [Repository layout](#repository-layout)
+- [Rust ↔ UI commands](#rust--ui-commands)
+- [Building](#building)
+- [CI and releases](#ci-and-releases)
+- [Status and roadmap](#status-and-roadmap)
+- [Design rules](#design-rules)
+- [License](#license)
 
-<p align="center">
-  <img src="docs/demo.gif" alt="The author's own search in the career-ops dashboard: scored listings, a red count of the ones marked do not apply, then a full evaluation report" width="800">
-</p>
+## Why
 
-<p align="center"><sub>My own search, partway through, with&nbsp;the&nbsp;UI&nbsp;in&nbsp;Spanish.</sub></p>
+career-ops is a local-first, AI-assisted job search system. To run it today you need to:
+- clone a repo;
+- install Node, git and Playwright;
+- edit config files;
+- run CLI commands.
 
-<p align="center">
-  Companies use AI to filter candidates.<br>
-  <strong>I just gave candidates AI&nbsp;to&nbsp;<em>choose</em>&nbsp;companies.</strong>
-</p>
+That shuts out most of the people it's meant for.
 
-<p align="center">
-  Six months later, <strong>I left that job.</strong><br>
-  Now we build career-ops, so&nbsp;you&nbsp;can&nbsp;land&nbsp;yours.
-</p>
+career-ops desk is a small native shell that does all of that for you. **It changes no career-ops feature.** It installs the existing local core, runs career-ops' own commands, and shows career-ops' own web UI (`web/`) in a window.
 
-<p align="center"><a href="#your-turn">Try it on one job&nbsp;↓</a> · <a href="https://santifer.io/career-ops-system">Read the full&nbsp;story&nbsp;→</a></p>
-<p align="center"><sub>Prefer not to use a terminal? <a href="https://career-ops.org/waitlist?ref=readme-en">Join the waitlist for a web version&nbsp;→</a></sub></p>
+## What it does
 
-<br>
+| | |
+|---|---|
+| **One-click setup** | Downloads a private Node.js (checksum-verified), clones career-ops at a pinned release, installs dependencies and builds the web UI. |
+| **Your files, your folder** | You choose where your CV, tracker, reports and PDFs live (default `~/Documents/career-ops desk`). Updates never touch that folder. |
+| **AI assistant picker** | Detects the AI CLIs career-ops supports (Claude Code, Codex, Gemini, Kimi, OpenCode, Copilot, Qwen and more). For Claude Code and Codex it shows **Signed in / Not signed in**. |
+| **Sign in without a terminal** | **Sign in…** runs the CLI's own login in a built-in terminal (xterm.js on a real PTY, ConPTY on Windows). The app never sees your credentials. |
+| **PDFs without a 280 MB download** | If Chrome, Edge or Brave is installed, use it for PDFs instead of downloading Playwright's Chromium. |
+| **Health check** | Shows career-ops' own `doctor.mjs --json` as a readable checklist. |
+| **Clean shutdown** | Quitting stops the local server and everything it started. On Windows a crash does too, via a Job Object. |
+| **Installers** | macOS `.dmg` (Apple silicon and Intel) and a Windows `.exe` (per-user, no admin rights), built by GitHub Actions. |
 
-<p align="center"><a href="HIRED.md"><img src="docs/hired-badge.svg" alt="Hired with career-ops: public stories on the record"></a></p>
+## Screenshots
 
-<p align="center">The people who came after me wrote down how they got hired.</p>
+| Install | AI assistant | Sign-in terminal |
+|---|---|---|
+| <img src="docs/images/setup-install.jpg" alt="Install step"> | <img src="docs/images/setup-ai.jpg" alt="AI assistant step"> | <img src="docs/images/signin-terminal.jpg" alt="Built-in sign-in terminal"> |
 
-<p align="center">
-  <a href="HIRED.md"><img src="docs/hired-wall.svg" alt="Hired stories you can open and read" width="800"></a>
-</p>
+## Architecture
 
-<p align="center"><sub>Every card is a public issue you can open. Landed yours? <a href="https://github.com/career-ops-hq/career-ops/issues/new?template=i-got-hired.yml">Leave your card →</a></sub></p>
+The app has three parts:
 
-<p align="center">⭐ <strong>If career-ops helped you, a star helps the next person find&nbsp;it.</strong></p>
+1. **A single HTML page** (`app/ui/index.html`) for setup.
+2. **A Rust core** (Tauri 2) that installs and supervises processes.
+3. **career-ops itself**, unmodified, running as a local Node server whose UI the window shows once setup is done.
 
-<br>
+### System overview
 
-<p align="center">
-  <a href="https://wired.com.gr/article/to-ai-ergaleio-pou-fernei-epanastasi-ston-tropo-pou-psachnoume-douleia/" rel="noopener noreferrer nofollow"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/press/wired-dark.svg"><img src="docs/press/wired.svg" alt="WIRED" height="32"></picture></a>
-  &nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://www.businessinsider.com/how-i-built-tool-filter-job-listings-landed-head-ai-2026-4" rel="noopener noreferrer nofollow"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/press/business-insider-dark.svg"><img src="docs/press/business-insider.svg" alt="Business Insider" height="32"></picture></a>
-</p>
+```mermaid
+flowchart LR
+    classDef brand fill:#dd7627,stroke:#a8561a,color:#2a1d12
+    classDef soft fill:#fbe9da,stroke:#dd7627,color:#2a1d12
+    classDef ext fill:#f7f6f3,stroke:#b9b4aa,color:#2a1d12,stroke-dasharray:4 3
 
-<p align="center">
-  <a href="https://vercel.com/open-source-program"><img alt="Vercel OSS Program" src="https://vercel.com/oss/program-badge-2026.svg" height="32"></a>
-</p>
+    subgraph APP["career-ops desk (Tauri 2)"]
+        direction TB
+        UI["Setup UI<br/>app/ui/index.html<br/><i>vanilla JS + xterm.js</i>"]:::soft
+        subgraph CORE["Rust core (app/src-tauri/src)"]
+            direction TB
+            LIB["lib.rs<br/>window, menu, navigation guard"]:::brand
+            PROV["provision.rs<br/>install & detect"]:::brand
+            ENG["engine.rs<br/>start / stop server"]:::brand
+            PTY["pty.rs<br/>sign-in terminal"]:::brand
+            PROC["proc.rs<br/>spawn, logs, PATH,<br/>Windows Job Object"]:::brand
+            SET["settings.rs<br/>settings.json"]:::brand
+        end
+        UI <-- "Tauri IPC<br/>invoke() + events" --> CORE
+    end
 
-<p align="center">
-  <a href="https://trendshift.io/repositories/25195" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/25195" alt="GitHub Trending: #1 repository of the day (Trendshift)" width="250" height="55"></a>
-  &nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://www.producthunt.com/products/santifer-io?utm_source=badge-featured&utm_medium=badge" rel="noopener noreferrer"><img src="docs/press/producthunt.svg" alt="Featured on Product Hunt" width="206" height="54"></a>
-</p>
+    subgraph ENGINE["career-ops engine (unmodified, pinned tag)"]
+        direction TB
+        WD["Node watchdog"]:::soft
+        WEB["web/server.mjs<br/>Next.js UI on 127.0.0.1:random"]:::soft
+        DOC["doctor.mjs · remember-cli.mjs<br/>generate-pdf.mjs …"]:::soft
+        WD --> WEB
+    end
 
-## Your turn
+    NODE["Managed Node.js<br/>(SHA-256 verified)"]:::ext
+    CLIS["AI CLIs<br/>claude · codex · gemini …"]:::ext
+    BROWSER["Playwright Chromium<br/>or system Chrome / Edge / Brave"]:::ext
+    DATA[("Your data folder<br/>CAREER_OPS_ROOT")]:::ext
 
-Paste one job you were about to apply to tonight. If it comes back <em>do not apply</em>, you just got the night back. If it comes back with a plan, you know what to do next.
+    PROV -- "download / git clone / npm" --> ENGINE
+    PROV --> NODE
+    ENG -- "spawn" --> WD
+    PTY -- "PTY / ConPTY" --> CLIS
+    LIB -- "WebView shows" --> WEB
+    ENGINE -- "reads & writes" --> DATA
+    ENGINE -- "runs" --> CLIS
+    ENGINE -- "PDFs" --> BROWSER
+    NODE -. "runs" .-> ENGINE
+```
+
+### First run
+
+The setup page walks through five steps. Each step either downloads a pinned, verified artifact or runs one of career-ops' own commands.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as You
+    participant UI as Setup UI
+    participant R as Rust core
+    participant N as nodejs.org
+    participant G as GitHub (career-ops)
+    participant E as career-ops engine
+
+    U->>UI: Install everything
+    UI->>R: run_task("node")
+    R->>N: download Node v26.15.0
+    R->>R: verify SHA-256, unpack to app data
+    UI->>R: run_task("engine")
+    R->>G: git clone --branch career-ops-v1.41.0
+    R->>E: npm install · npm --prefix web ci · web build
+    UI->>R: run_task("chromium") or use_system_browser(true)
+    R-->>UI: progress events (log lines, % bars)
+
+    U->>UI: Choose data folder
+    UI->>R: set_data_dir(path)
+    R->>R: create folders, write .career-ops-data marker
+
+    U->>UI: Pick AI assistant
+    UI->>R: detect_clis()
+    R-->>UI: installed CLIs + signed-in status
+    opt Not signed in
+        U->>UI: Sign in…
+        UI->>R: term_start(cli, "login")
+        R-->>UI: term-data (base64 PTY output)
+        U->>UI: keystrokes
+        UI->>R: term_write
+    end
+    UI->>R: choose_cli(id)
+    R->>E: node remember-cli.mjs <id>
+
+    UI->>R: run_doctor()
+    R->>E: node doctor.mjs --json
+    E-->>UI: checklist
+    U->>UI: Open career-ops
+    UI->>R: finish_setup()
+```
+
+### Every launch
+
+```mermaid
+flowchart TD
+    classDef brand fill:#dd7627,stroke:#a8561a,color:#2a1d12
+    classDef soft fill:#fbe9da,stroke:#dd7627,color:#2a1d12
+
+    A([App starts]) --> B{setup_complete<br/>in settings.json?}
+    B -- no --> S[Show setup wizard]:::soft
+    B -- yes --> C{Node, engine and<br/>data folder present?}
+    C -- no --> S
+    C -- yes --> D[Pick a free loopback port]
+    D --> E["Spawn Node watchdog →<br/>web/server.mjs start -p PORT"]:::brand
+    E --> F{HTTP < 500 within 2 min?}
+    F -- "server exited / timeout" --> X[Show error + logs,<br/>offer Setup]:::soft
+    F -- yes --> G["Navigate window to<br/>http://127.0.0.1:PORT/"]:::brand
+    G --> H([career-ops web UI])
+    S -. "Setup & Health… (⌘,)" .- H
+```
+
+### Process lifecycle and cleanup
+
+No process should outlive the app. There are two layers of protection:
+
+```mermaid
+flowchart LR
+    classDef brand fill:#dd7627,stroke:#a8561a,color:#2a1d12
+    classDef soft fill:#fbe9da,stroke:#dd7627,color:#2a1d12
+
+    APP["career-ops desk"]:::brand -- "stdin pipe" --> WD["Node watchdog<br/>(own process group)"]:::soft
+    WD --> SRV["web/server.mjs<br/>+ Next.js workers"]:::soft
+    APP -- "PTY" --> CLI["AI CLI sign-in"]:::soft
+
+    subgraph Q["Normal quit"]
+        Q1["RunEvent::Exit → engine::stop()<br/>SIGTERM group → 5 s → SIGKILL<br/>(Windows: taskkill /T /F)"]
+    end
+    subgraph C["Crash / kill -9"]
+        C1["stdin closes → watchdog kills its group (macOS)"]
+        C2["Job Object KILL_ON_JOB_CLOSE<br/>ends server + terminal (Windows)"]
+    end
+    APP -.-> Q
+    APP -.-> C
+```
+
+One exception comes from career-ops itself: its PDF helper (`generate-pdf.mjs --pdf-server`) runs detached and exits after 30 idle minutes by design.
+
+### Where things live on disk
+
+```mermaid
+flowchart TB
+    classDef box fill:#f7f6f3,stroke:#dd7627,color:#2a1d12
+
+    subgraph AD["App data: macOS ~/Library/Application Support/app.careerdesk.desktop · Windows %APPDATA%\app.careerdesk.desktop"]
+        N1["runtime/ (managed Node.js, ~222 MB)"]:::box
+        N2["engine/ (career-ops checkout + node_modules, ~800 MB)"]:::box
+        N3["settings.json (data folder, setup_complete, browser choice)"]:::box
+    end
+    subgraph DD["Your data folder (default ~/Documents/career-ops desk)"]
+        D1["cv.md · config/ · data/ · reports/ · output/ …"]:::box
+        D2[".env (CAREER_OPS_CLI, optional CAREER_OPS_BROWSER_AUTODETECT)"]:::box
+    end
+    subgraph PW["Playwright cache (per user)"]
+        P1["Chromium + headless shell (~586 MB, optional)"]:::box
+    end
+    LOG["Logs: ~/Library/Logs/app.careerdesk.desktop/engine.log"]:::box
+```
+
+Every engine process gets `CAREER_OPS_ROOT` (your data folder), `PLAYWRIGHT_SKIP_BROWSER_GC=1`, and a `PATH` with the managed Node first. `PLAYWRIGHT_BROWSERS_PATH` is deliberately **not** set, so career-ops keeps its rule of opening job sites in your installed, auto-updated Chrome.
+
+### Security model
+
+- **IPC is limited to the setup page.** Only the bundled `index.html` can call Rust commands (`core`, `dialog:allow-open`, `opener:default`). The career-ops page served from localhost gets **no** Tauri access.
+- **Navigation guard.** Any link that leaves the app's own pages or the loopback server opens in your default browser, including `target=_blank` and `window.open`.
+- **No credentials.** Sign-in is the CLI's own flow in a terminal. Status checks use only the exit code and the parsed result, and their output is never logged.
+- **Pinned, verified downloads.** Node's archive is checked against a hard-coded SHA-256, and career-ops is cloned at a fixed tag.
+- **Nothing hosted.** The server listens on `127.0.0.1` only.
+
+## Repository layout
+
+```text
+.
+├── app/                          # the desktop app
+│   ├── ui/
+│   │   ├── index.html            # setup wizard (vanilla JS, career-ops design tokens)
+│   │   └── vendor/xterm/         # xterm.js 5.5.0 + fit addon (MIT), bundled for offline use
+│   ├── src-tauri/
+│   │   ├── src/
+│   │   │   ├── main.rs           # entry point
+│   │   │   ├── lib.rs            # window, menu, navigation guard, command registry, exit hook
+│   │   │   ├── provision.rs      # Node / git / engine / Chromium install, CLI detection, doctor
+│   │   │   ├── engine.rs         # Tauri commands, server boot + watchdog, stop()
+│   │   │   ├── pty.rs            # sign-in terminal over portable-pty (ConPTY on Windows)
+│   │   │   ├── proc.rs           # process spawning, log streaming, PATH fix, Job Object
+│   │   │   └── settings.rs       # settings.json (data folder, flags)
+│   │   ├── capabilities/         # Tauri permission set for the setup page
+│   │   ├── icons/                # generated from app/icon-source.svg
+│   │   ├── Cargo.toml
+│   │   └── tauri.conf.json       # bundle config: dmg + nsis, per-user install
+│   ├── icon-source.svg
+│   ├── package.json              # Tauri CLI + xterm dev deps
+│   └── README.md                 # detailed technical notes for the app
+├── .github/workflows/
+│   └── desktop-build.yml         # macOS + Windows installers, smoke test, optional signing
+│   └── pages.yml                 # builds site/ and deploys it to GitHub Pages
+├── site/                         # website + docs: Next.js (React), static export to GitHub Pages
+│   ├── app/                      # one folder per page; docs/ has its own layout
+│   ├── components/               # Header, Footer, DocsShell, Toc, Mermaid, motion effects
+│   └── lib/site.js               # URLs, docs nav, per-page SEO metadata
+├── docs/
+│   ├── images/                   # screenshots used here
+│   ├── research/                 # original research + implementation plan
+│   └── status/LEAN-CHECKPOINT.md # current state, test evidence, blockers, next task
+└── LICENSE                       # MIT
+```
+
+About 1,900 lines in total: Rust ~1,390 and the UI page ~530.
+
+## Rust ↔ UI commands
+
+| Command | Module | Purpose |
+|---|---|---|
+| `get_status` | provision | Node / git / engine / browser state for the Install step |
+| `detect_clis` | provision | Installed AI CLIs, versions and signed-in status |
+| `run_task(task)` | engine | Runs one install task: `node`, `git`, `engine` or `chromium` |
+| `set_data_dir(path)` | engine | Sets and prepares the data folder |
+| `use_system_browser(on)` | engine | Toggles `CAREER_OPS_BROWSER_AUTODETECT` in the data folder's `.env` |
+| `choose_cli(id)` | engine | Saves the AI CLI via `remember-cli.mjs` |
+| `run_doctor` | engine | Returns `doctor.mjs --json` |
+| `finish_setup` / `open_career_ops` | engine | Marks setup done, boots the server and shows it |
+| `open_logs` | engine | Opens the logs folder |
+| `term_start` / `term_write` / `term_resize` / `term_stop` | pty | Built-in sign-in terminal |
+
+**Events (Rust → UI):** `progress`, `log`, `task-done`, `engine-error`, `term-data` (base64) and `term-exit`.
+
+## Building
+
+You need **Rust (stable)** and **Node 22.13+**.
 
 ```bash
-npx @santifer/career-ops init
+cd app
+npm install
+npx tauri dev
 ```
 
-<p align="center"><sub>Open source. Local. In the AI CLI you already use. <a href="docs/RUNNING_ON_A_BUDGET.md">Free and local models included.</a></sub></p>
-
-
-## You don't have to search alone
-
-The silence after you hit send is not about you. Enough people saw the same thing to write the practice down, in six lines:
-
-> Apply better to fewer. Signal over volume. Evidence over keywords. A human decides. Local-first. Dignity on both sides of the table.
-
-<p align="center"><a href="https://career-ops.org/manifesto?utm_source=readme"><img src="https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2Fcareer-ops-hq%2Fcareer-ops%2Fmain%2FSIGNATURES.md&search=n%3A(%5Cd%2B)%5Cs*%24&replace=%241%20signatories&label=THE%20CAREEROPS%20MANIFESTO&color=DD7627&style=for-the-badge&labelColor=2b3137" alt="The CareerOps manifesto: live count of signatories"></a></p>
-
-<p align="center">A few of them, in their own words.</p>
-
-<p align="center">
-  <a href="https://career-ops.org/manifesto?utm_source=readme"><img src="docs/manifesto-wall.svg" alt="Three signatures of the CareerOps manifesto, in their own words" width="800"></a>
-</p>
-
-<p align="center"><sub>Every signature is a commit you can audit. <a href="https://career-ops.org/manifesto?utm_source=readme">Read them all, or add yours →</a> · <a href="https://career-ops.org/manifesto?utm_source=readme#what-is-ai-job-search">What is AI job search?</a></sub></p>
-
-<br>
-
-Hiring will not fix itself. The people going through it can, and they are already in the room, comparing notes and fixing each other's setups.
-
-<a id="builders"></a>
-
-<p align="center"><a href="CONTRIBUTING.md"><img src="https://warpchart.dev/api/builders?lang=en" alt="Animated wall of contributors' GitHub avatars, filling in order of arrival since April 2026, with the next square left open." width="100%"></a></p>
-
-[This is where the fix gets written](CONTRIBUTING.md). A room, not a club. **Let's build together.**
-
-<p align="center"><a href="https://discord.gg/8pRpHETxa4"><img src="docs/discord-badge.svg" alt="Discord: live member count of the career-ops server"></a></p>
-
-## Sponsors
-
-career-ops is free for candidates, forever. These companies sponsor the project:
-
-<p align="center">
-  <a href="https://serpapi.com/career-ops-org" title="SerpApi"><img src="docs/sponsors/serpapi.svg" alt="SerpApi" height="48"></a>
-</p>
-
-<p align="center"><strong>SerpApi</strong> · Build a portfolio project with live search data. SerpApi gives developers structured JSON/Markdown from Google Search, Maps, Shopping, and other engines through a simple API call.</p>
-
-> Sponsorship buys clearly labeled visibility, never influence: no amount of money changes the roadmap or places anything in the product. Sponsors never appear in evaluations, rankings or recommendations.
-
-## What career-ops does for you
-
-Paste a job. It tells you whether that night is worth it.
-
-- **Still open?** It checks that the posting is still live before you write a word.
-- **Not you?** It scores the role against your real CV and tells you to skip a weak fit. You can override it.
-- **Worth it?** It drafts the CV, the cover letter and the answers. You read them. You send them.
-- **Who do I talk to?** It finds the person and drafts the note. It never sends it.
-- **Where does it all go?** Your CV never leaves your machine, except to the AI provider you chose and the employers you apply to. Nothing about you is shared without your yes. Details in [What leaves your computer](#what-leaves-your-computer).
-- **What should I learn?** After a run of noes, it names the gap.
-
-The first runs are rough. It does not know you yet. Talk to it: your CV, what you want, what you refuse. Think of it as a recruiter's first week.
-
-On first launch it asks for all that in chat. Nothing to configure by hand.
-
-## What career-ops will not do
-
-- **Auto-submit an application.** It drafts the answer to every field; you review and click Submit. The script never POSTs (`prepare-application.mjs`).
-- **Send an email.** Drafts only. There is no mail transport anywhere in this codebase.
-- **Share anything about you without your yes.** Your CV and profile go from your machine to the AI provider you chose and to the employers you apply to, and nowhere else. Searching the shared map is your choice: it asks first, sends only your search filters, and you can turn it off with `index: off`. The only public ledger is this repo: `HIRED.md` and its issues.
-- **Push you to apply below 4.0/5.** It will tell you not to. You can override it, and it will say so.
-
-It reformulates your CV; it must never fabricate it. A check in code stops a PDF whose numbers or facts appear in neither your CV nor your article digest, but it cannot judge every rewording yet. Read every CV before you send it. Details in the [FAQ](#faq).
-
-## The career-ops Map
-
-The shared map of who's hiring, built by the people looking. Millions of job postings from tens of thousands of companies' job boards. Every job links to the original posting. Free, no account.
-
-- **Search with all of us.** The first time you scan, career-ops asks: "Search the career-ops Map too? Only your search filters are sent, never your CV." With the Map, your scan looks beyond the companies on your list. See [What leaves your computer](#what-leaves-your-computer).
-- **Fewer tokens.** The Map's jobs reach you through the scan script, not through your agent searching the web.
-- **Pick companies for your own list.** `node employers-pick.mjs --name telefonica` shows the matching job boards in the registry that comes with career-ops. Add `--write` to put them in your `portals.yml`. It uses no network and no AI.
-- **Built from an open registry.** The Map is built from [a registry](employers/) anyone can add companies to: [from the web](https://career-ops.org/map) or [by pull request](employers/README.md). Each one is reviewed before it goes in.
-
-See it at [career-ops.org/map](https://career-ops.org/map).
-
-## What leaves your computer
-
-- **To the AI provider you chose:** whatever you ask it to read, including your CV. Their privacy policy applies.
-- **To the shared map, only if you say yes:** career-ops asks before it first searches the map (or you set `index: on`). Then each scan sends your search filters: the words in your title filter and, where you set them, workplace type, job type and country, plus the date to search from. Never your CV, your profile or your applications. The server does not store the text of your search. To enforce usage limits it counts requests per address under a random fingerprint that changes every day; the counts are deleted every day. If you use the map, `doctor` also checks that the server is up. Set `index: off` to stop; run `node scan.mjs --index-debug` to print the exact requests without sending them.
-- **To career-ops.org, only if you share companies:** after a scan with the Map, career-ops may ask whether to share the job boards you track that the registry doesn't have yet (at most once a month). If you say yes, it first reads one page of each board to check it lists jobs, then sends each board's address to career-ops.org, and nothing else: not your name, your CV or your search. Like any website, it sees your IP address when you connect. If that fails, you can open a public pull request instead: there, your username is public next to the companies you add, and the commit carries the name and email your GitHub account uses. See [Share a company you know](employers/README.md#share-a-company-you-know).
-- **When you apply:** what you put in the employer's form goes to that employer. You press Submit.
-- **To job boards and other services:** the requests needed for what you ask for, sent directly from your machine, including any plugin you turn on. The web app gets company logos from Google: Google receives the domain career-ops has or guesses for that company (it may try more than one) and, as with any request, your IP address. It also asks GitHub whether there is a new version, and installing it downloads packages from npm and a browser for Playwright. In development mode, Next.js also checks npm for its own latest version.
-- **To us, nothing else.** No analytics in the tool, no account. If you open a career-ops.org link, that is a normal web visit, and the site has its own analytics.
-
-Who runs the server and how long it keeps what: [privacy notice](https://career-ops.org/privacy#index-server).
-
-## Features
-
-| Feature                  | Description                                                                                                                              |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| **A-H Evaluation**       | Role summary, CV match (with how much each requirement matters for this posting, and whether that weight came from the JD's own wording, its structure, or an estimate, labelled per requirement; an estimate can never be top-band), level strategy, comp research, personalization, interview prep (STAR+R) -- plus a Block G posting-legitimacy check (is it still open, is it a repost: observations, not verdicts), and a Work-Auth signal that flags an explicit no-sponsorship JD as a hard blocker |
-| **Human-in-the-Loop**    | AI evaluates and recommends, you decide and act. The system never submits an application -- you always have the final call <!-- hitl: absolute guarantee. Do not add "automatically", "by itself", "without your permission" or any other hedge when translating this row. -->               |
-| **ATS PDF Generation**   | ATS-readable CVs tailored to each JD from your own experience, in Space Grotesk + DM Sans design                                                                                 |
-| **Cover Letter Generator** | Research-backed cover letters with keyword mirroring, four interactive angle prompts (why/problems/approach/tone), draft-in-chat approval gate, and A4 PDF via the same HTML + Playwright pipeline as CVs. Auto-drafts on every evaluation; complete and generate on demand via `/career-ops cover` |
-| **Beyond the CV**        | Company research ([`deep`](modes/deep.md)) surfaces AI strategy, recent moves, engineering culture, and the angle your profile should take. Contact discovery ([`contacto`](modes/contacto.md)) identifies the hiring manager, recruiter, or team peer worth reaching out to and drafts a ≤300-character LinkedIn message tuned to each contact type. Formal application email drafts ([`email`](modes/email.md)) turn an evaluated report or pasted JD into a subject line, body, and attachment checklist without sending, submitting, or clicking anything. Applications get you in the queue; research gets you a conversation. |
-| **Pattern Analysis**     | Rejection patterns and per-ATS-channel advance rates (`analyze-patterns.mjs`), lifetime funnel stats (`stats.mjs`), repost detection, a possible sign of a ghost job (`detect-reposts.mjs`) |
-
-<details>
-<summary><b>Everything else it does</b></summary>
-
-| Feature                  | Description                                                                                                                              |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| **Auto-Pipeline**        | Paste a URL, get a full evaluation + PDF + tracker entry                                                                                 |
-| **Interview Story Bank** | Accumulates STAR+Reflection stories across evaluations -- 5-10 master stories you can adapt to the behavioral questions you get                        |
-| **Negotiation Scripts**  | Salary negotiation frameworks, geographic discount pushback, competing offer leverage                                                    |
-| **Application Email Drafts** | Formal recruiter/referral/cold application emails from a report or pasted JD, with subject line, attachment checklist, source-backed fit points, and a profile-driven contact block. Draft-only -- career-ops never sends, submits, or clicks anything. |
-| **Portal Scanner**       | Comes with a registry of 50,000+ companies: the career-ops Map (opt-in) searches job postings from them for you, and `employers-pick` adds any of them to your own list, which starts with 180+ pre-configured (Anthropic, OpenAI, ElevenLabs, Retool, n8n...) + custom web-search queries across Ashby, Greenhouse, Lever, Wellfound |
-| **Funded Company Discovery** | Review-first `npm run company:funded` script surfaces recently funded companies and source diagnostics from structured public feeds without editing your data |
-| **Batch Processing**     | Parallel evaluation with headless CLI workers (`claude -p` / `opencode run`)                                                             |
-| **Dashboard TUI**        | Terminal UI to browse, filter, and sort your pipeline                                                                                    |
-| **Pipeline Integrity**   | Automated merge, dedup, status normalization, health checks                                                                              |
-| **Interview Suite**      | Time-blocked prep plans, practice sessions with feedback, post-interview debriefs ([`interview/`](modes/interview/README.md)), and a company red-flag detector ([`interview-redflag`](modes/interview-redflag.md)) |
-| **Offer Stage**          | Contract reading companion -- clause walk plus a lawyer question list ([`offer-prep`](modes/offer-prep.md)) -- and a desired/advertised/actual salary-gap analyzer (`salary-gap.mjs`) |
-| **Follow-ups & Replies** | Follow-up cadence calculator and seeded reminders (`followup-cadence.mjs`, `followup-seed.mjs`); turn them off with `follow_ups.enabled: false` in `config/profile.yml`; employer reply classification into tracker updates ([`reply-watch`](modes/reply-watch.md)) |
-| **Plugin System**        | Opt-in integrations (Gmail, Notion, Apify + a community registry), disabled by default -- see [docs/PLUGINS.md](docs/PLUGINS.md)        |
-| **LinkedIn job alerts**  | Paste a LinkedIn alert email on the dashboard or with `node linkedin-import.mjs`. No Google account. See [docs/LINKEDIN_JOBS.md](docs/LINKEDIN_JOBS.md) |
-
-</details>
-
-## How It Works
-
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/how-it-works-dark.svg"><img src="docs/how-it-works-light.svg" alt="How it works: you paste a job URL or description. Archetype Detection classifies it as LLMOps, Agentic, PM, SA, FDE or Transformation. The A-H Evaluation reads cv.md and covers match, gaps, comp research, STAR stories and legitimacy. It produces a report (reports/*.md), the tailored CV in the format set by cv.output_format — a PDF by default — and a tracker entry (data/applications.md)." width="760"></picture></p>
-
-## Quick Start
-
-**Fastest way, one command:**
+To build a release locally on macOS:
 
 ```bash
-npx @santifer/career-ops init
+cd app
+CI=true npx tauri build --bundles dmg
 ```
 
-> 💡 `npx` ships with [Node.js](https://nodejs.org): it runs the installer once,
-> without installing anything globally. No Node yet? Install it first.
-> (Already using a Claude Code / Codex CLI? Then you already have it.)
+`CI=true` skips the Finder styling step, which otherwise waits on an Automation permission prompt. The output goes to `app/src-tauri/target/release/bundle/`.
 
-This clones the latest release into `./career-ops` and installs dependencies. Then:
+**Development overrides:** `CAREER_DESK_ENGINE_DIR` uses a different career-ops checkout, and `CAREER_DESK_NODE` uses a specific Node binary.
 
-```bash
-cd career-ops
-claude   # or codex / qwen / opencode / agy / grok — open your AI CLI here
+## CI and releases
+
+```mermaid
+flowchart LR
+    classDef brand fill:#dd7627,stroke:#a8561a,color:#2a1d12
+    classDef soft fill:#fbe9da,stroke:#dd7627,color:#2a1d12
+
+    T["Actions tab → Run workflow<br/>(platforms: all / windows / macos)<br/>or push tag desk-v*"]:::soft --> P["plan job<br/>builds the matrix"]:::brand
+    P --> M1["macOS arm64<br/>app + dmg"]:::soft
+    P --> M2["macOS x64<br/>app + dmg"]:::soft
+    P --> W["Windows x64<br/>NSIS .exe"]:::soft
+    W --> S["Smoke test<br/>silent install → launch 25 s →<br/>kill → no leftovers"]:::brand
+    M1 --> A[("Artifacts")]
+    M2 --> A
+    S --> A
 ```
 
-**On first launch, career-ops walks you through setup (your CV, profile and target roles) just by chatting. Nothing to edit by hand.**
-
-<details>
-<summary><b>Prefer to set it up manually? (git clone)</b></summary>
-
-```bash
-git clone https://github.com/career-ops-hq/career-ops.git
-cd career-ops && npm install
-npx playwright install chromium   # only needed for PDF generation
-# On a non-Debian/Ubuntu Linux distro (Fedora, Arch, ...), Chromium's system
-# libraries aren't installed by the line above — install them yourself with
-# your distro's package manager if PDF generation fails to launch the browser
-# (Playwright's own docs list the required libraries per platform).
-
-# 2. Open your AI CLI in this directory. On first launch it walks you
-#    through setup (your CV, profile and target roles) by chatting
-claude   # or codex / opencode / qwen / agy / grok
-
-# Then ask your CLI to adapt the system to you:
-# "Change the archetypes to backend engineering roles"
-# "Translate the modes to English"
-# "Add these 5 companies to portals.yml"
-# "Update my profile with this CV I'm pasting"
-
-# 3. Start using
-# Paste a job URL or JD text to trigger auto-pipeline.
-# Every other mode, and how to ask for it in your CLI: see Usage below.
-```
-
-LinkedIn job alerts: paste the email. No Google account. See [docs/LINKEDIN_JOBS.md](docs/LINKEDIN_JOBS.md).
-
-</details>
-
-### Global install
-
-```bash
-npm i -g @santifer/career-ops
-```
-
-This installs the `career-ops` binary globally, so you can run `career-ops init [folder]` without `npx`. `init` is its only command: it sets up a workspace, and everything after that happens inside your AI coding CLI (see Usage below), not through this binary.
-
-**Which one should you use?**
-- `npx @santifer/career-ops init`: best for first use; creates a dedicated project folder.
-- `npm i -g @santifer/career-ops`: if you'd rather type `career-ops init` than the `npx` form. It adds no other commands.
-
-### Other ways to run it
-
-- **From any folder, as a Claude Code plugin:** [docs/CLAUDE_PLUGIN.md](docs/CLAUDE_PLUGIN.md).
-- **Without an AI CLI:** standalone Gemini, Ollama and OpenAI-compatible scripts evaluate a JD on their own. See [docs/SCRIPTS.md](docs/SCRIPTS.md#geminieval--ollamaeval--openaieval).
-
-> **The system is designed to be customized by your AI coding CLI itself.** Modes, archetypes, scoring weights, negotiation scripts -- just ask it to change them. It reads the same files it uses, so it knows exactly what to edit.
-
-See [docs/SETUP.md](docs/SETUP.md) for the full setup guide (including [scanning through an outbound proxy](docs/SETUP.md#scanning-through-an-outbound-proxy)), [docs/SUPPORTED_CLIS.md](docs/SUPPORTED_CLIS.md) for how to run career-ops in each supported CLI, and its headless command where it has one, [docs/RUNNING_ON_A_BUDGET.md](docs/RUNNING_ON_A_BUDGET.md) for instructions on running career-ops cheaply using custom or local models (and [docs/FREE_TIER.md](docs/FREE_TIER.md) for running it at zero cost on Antigravity CLI's free tier), [docs/AUTOMATION.md](docs/AUTOMATION.md) for scheduling recurring scans and a zero-token triage-to-shortlist recipe, [docs/KEEPING_PORTALS_LIVE.md](docs/KEEPING_PORTALS_LIVE.md) for keeping your company list current, [docs/BACKUP_STRATEGIES.md](docs/BACKUP_STRATEGIES.md) for backing up your CV, tracker and reports, [docs/APPLY_AUTOFILL.md](docs/APPLY_AUTOFILL.md) for details on the ATS auto-fill flow, [docs/LINKEDIN_JOIN.md](docs/LINKEDIN_JOIN.md) for cross-referencing a LinkedIn connections export against the companies in your funnel, [docs/LINKEDIN_ALERTS.md](docs/LINKEDIN_ALERTS.md) for adding LinkedIn job-alert emails on the scan schedule, and [docs/FAQ.md](docs/FAQ.md) for answers to common setup questions, including [how story provenance prevents invented numbers](docs/FAQ.md#why-does-career-ops-refuse-to-use-a-number-from-my-story-bank). Design principles live in [ARCHITECTURE.md](ARCHITECTURE.md); runtime flows in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
-
-## Usage
-
-Paste a job URL or description into your AI CLI. career-ops checks that a linked posting is still live (pasted text has no link to check), scores it against your CV, writes a report, tailors your CV (a PDF by default) and adds a row to your tracker. That covers most days. Everything else is a mode you ask for by name. If a posting can't be read, the pipeline stops and asks you to paste the text or share a screenshot.
-
-### Asking for a mode
-
-| CLI | How you ask for `scan` |
-| --- | --- |
-| Claude Code, OpenCode, Antigravity CLI (`agy`), Grok Build CLI | `/career-ops scan` |
-| Pi | `/skill:career-ops scan` |
-| Codex, Qwen, Cursor, or any other supported CLI | Plain language: "Run the career-ops scan mode" |
-
-`/career-ops` with nothing after it shows the command menu in the CLIs that use it. Plain language works in every supported CLI. As a Claude Code plugin, the command is `/career-ops:career-ops`.
-
-All of them share one router, `.agents/skills/career-ops/SKILL.md`, and the same `modes/*.md` files, so every CLI routes a request the same way (browser-heavy modes also need Playwright tools). Slash commands are not guaranteed in Codex: ask in plain language, or run one prompt headless with `codex exec "Evaluate this JD with career-ops auto-pipeline: https://company.com/jobs/123"` ([docs/CODEX.md](docs/CODEX.md)). How to run it in each supported CLI, headless commands where a CLI has one, and per-CLI setup notes are in [docs/SUPPORTED_CLIS.md](docs/SUPPORTED_CLIS.md).
-
-### The everyday commands
-
-| Command | What it does |
-| --- | --- |
-| *paste a URL or JD* | Full pipeline: liveness check (URLs only), A-G evaluation plus H at high scores, report, tailored CV (PDF by default), tracker row |
-| `scan` | Scan your portals for new postings and add them to the inbox (`data/pipeline.md`) |
-| `pipeline` | Work through the URLs waiting in the inbox (the standard and premium tiers may skip obvious mismatches) |
-| `apply` | Fill an application form with you, field by field. It stops before Submit |
-| `tracker` | Where every application stands |
-| `followup` | Which applications are due a follow-up, with drafts |
-
-<details>
-<summary><b>All commands, by stage of the search</b></summary>
-
-`oferta`, `ofertas` and `contacto` keep their original Spanish names: offer, offers, contact.
-
-**Find roles**
-
-| Command | What it does |
-| --- | --- |
-| [`scan`](modes/scan.md) | Scan portals and discover new offers |
-| [`discover`](modes/discover.md) | Resolve a list of company names to scannable ATS boards. Previews by default; adds them to `portals.yml` only with `--write` (zero-token) |
-| [`pipeline`](modes/pipeline.md) | Process pending URLs from the inbox (`data/pipeline.md`) |
-| [`capture`](modes/capture.md) | Record a posting in the inbox (plus its JD text when you have it) without evaluating it. For "save this for later" |
-| [`triage`](modes/triage.md) | Fast first-pass go/no-go score from `modes/_brief.md`, before a full evaluation (writes no files) |
-| [`batch`](modes/batch.md) | Evaluate many postings with headless workers (parallel with Claude, one at a time with other CLIs) |
-| [`titles`](modes/titles.md) | Suggest adjacent job titles from your CV to broaden the search |
-
-**Evaluate a role**
-
-| Command | What it does |
-| --- | --- |
-| *paste a URL or JD* | [Auto-pipeline](modes/auto-pipeline.md): evaluation + report + tailored CV (PDF by default) + tracker entry |
-| [`oferta`](modes/oferta.md) | Evaluation only, Blocks A to G plus H at high scores (no PDF) |
-| [`ofertas`](modes/ofertas.md) | Compare and rank several offers |
-| [`deep`](modes/deep.md) | Deep research prompt about the company |
-| [`eu-swe`](modes/regional/eu-swe.md) | Calibrate a European software-engineering application before CV, apply or interview |
-
-**Apply**
-
-| Command | What it does |
-| --- | --- |
-| [`pdf`](modes/pdf.md) | ATS-optimized CV as a PDF |
-| [`ats`](modes/ats.md) | ATS-friendliness check of a generated CV: score and fixable issues |
-| [`text`](modes/text.md) | Tailored CV as markdown (mirrors `cv.md`, no PDF) |
-| [`latex`](modes/latex.md) | Export the CV as LaTeX/Overleaf `.tex` |
-| [`latex-tex`](modes/latex-tex.md) | Tailor your own `resume.tex` in place (opt-in; `cv.md` stays the default) |
-| [`cover`](modes/cover.md) | Cover letter, from a pasted JD or an evaluated report (`cover {slug}`) |
-| [`email`](modes/email.md) | Formal application email draft. Draft-only: never sends, submits or clicks |
-| [`proposal`](modes/proposal.md) | Job/Upwork proposal as markdown. Draft-only: never submits |
-| [`contacto`](modes/contacto.md) | Find the hiring manager, recruiter or a peer, and draft a LinkedIn message |
-| [`gambit`](modes/gambit.md) | Pitch a role a company has not posted: research an evidenced need, then draft the role, CV, cover letter and pitch. Draft-only: never sends |
-| [`apply`](modes/apply.md) | Live application assistant (Playwright from this checkout). Does not submit |
-
-**Interview**
-
-| Command | What it does |
-| --- | --- |
-| [`interview-prep`](modes/interview-prep.md) | Company-specific interview prep document |
-| [`interview/plan`](modes/interview/plan.md) | Time-blocked prep plan for an upcoming interview |
-| [`interview/practice`](modes/interview/practice.md) | Practice interview, one question at a time, with feedback |
-| [`interview/debrief`](modes/interview/debrief.md) | Post-interview debrief: close gaps, predict the next round |
-| [`interview-redflag`](modes/interview-redflag.md) | Analyze an employer's warning signs before you join |
-
-**After you apply**
-
-| Command | What it does |
-| --- | --- |
-| [`tracker`](modes/tracker.md) | Application status overview |
-| [`followup`](modes/followup.md) | Follow-up cadence: flag overdue applications, generate drafts |
-| [`reply-watch`](modes/reply-watch.md) | Classify employer replies and suggest tracker updates |
-| [`outcome`](modes/outcome.md) | Record an application's outcome and archive its artifacts |
-| [`offer-prep`](modes/offer-prep.md) | Read a received offer or contract with you: clause walk and questions for a lawyer (not legal advice) |
-
-**Your profile and CV**
-
-| Command | What it does |
-| --- | --- |
-| [`interview`](modes/interview.md) | Profile setup: an interactive interview about your experience that builds your CV and profile (not interview practice) |
-| [`intake`](modes/intake.md) | Build or enrich your profile from files in `documents/` (master CV, LinkedIn export). Nothing is written without your confirmation |
-| [`master-profile`](modes/master-profile.md) | Import, review and validate your Master Career Profile, and prepare selected facts as CV bullets |
-| [`add`](modes/add.md) | Add a project, paper or role to your CV (fetch, preview, confirm) |
-| [`expand`](modes/expand.md) | Discover competencies missing from your CV, from your profile links |
-| [`retro`](modes/retro.md) | Review this session and keep what you taught it as rules (writes only the ones you accept) |
-
-**Improve your targeting**
-
-| Command | What it does |
-| --- | --- |
-| [`patterns`](modes/patterns.md) | Analyze rejection patterns and improve targeting |
-| [`calibrate`](modes/calibrate.md) | Check whether your evaluation scores predict your real outcomes. Advisory: never changes scoring |
-| [`upskill`](modes/upskill.md) | Skill-gap analysis across your evaluated reports |
-| [`training`](modes/training.md) | Evaluate a course or certification against your North Star |
-| [`project`](modes/project.md) | Evaluate a portfolio project idea |
-| [`ideas`](modes/ideas.md) | Project and certification ideas (free & paid) to close a JD's skill gaps |
-
-**System**
-
-| Command | What it does |
-| --- | --- |
-| [`agent-inbox`](modes/agent-inbox.md) | Queue requests for the next session, and work through them then (`data/agent-inbox.md`). `inbox` works too |
-| [`update`](modes/update.md) | Update career-ops system files, with a diff preview and compatibility check |
-
-</details>
-
-## Pre-configured Portals
-
-career-ops comes with a registry of **50,000+ companies**. The career-ops Map (opt-in) searches job postings from them for you; add any of them to your own list with `employers-pick`. Your list starts with **180+ companies** and **40+ search queries** across major job boards. Copy `templates/portals.example.yml` to `portals.yml` and add your own:
-
-**AI Labs:** Anthropic, OpenAI, Mistral, Cohere, LangChain, Pinecone
-**Voice AI:** ElevenLabs, PolyAI, Parloa, Hume AI, Deepgram, Vapi, Bland AI
-**AI Platforms:** Retool, Airtable, Vercel, Temporal, Glean, Arize AI
-**Contact Center:** Ada, LivePerson, Sierra, Decagon, Talkdesk, Genesys
-**Enterprise:** Salesforce, Twilio, Gong, Dialpad
-**LLMOps:** Langfuse, Weights & Biases, Lindy, Cognigy, Speechmatics
-**Automation:** n8n, Zapier, Make.com
-**European:** Factorial, Attio, Tinybird, Clarity AI, Travelperk
-
-**Job boards searched:** 55+ provider modules cover ATS APIs, board-wide feeds, XML/RSS feeds, markdown feeds, and local parsers. See [Supported job boards](docs/SUPPORTED_JOB_BOARDS.md) for the full table.
-
-Keep the list current: `portals.yml` is designed to stay live, not be a one-time setup file. See [Keeping portals.yml live](docs/KEEPING_PORTALS_LIVE.md) for the house rule that adds new companies automatically and the commands to validate the file after every change.
-
-By default `node scan.mjs` (a.k.a. `npm run scan`) trusts what each ATS feed returns. Some companies leave stale postings in their public API even after the role is closed, so those expired entries can leak into `pipeline.md`. Pass `--verify` to launch Playwright after the API pass and drop expired postings before they hit the pipeline:
-
-```bash
-node scan.mjs --verify          # zero-token discovery + Playwright liveness check
-```
-
-The verification is sequential and only runs against new offers (after dedup), so the cost stays bounded.
-
-## Dashboard TUI
-
-The built-in terminal dashboard lets you browse your pipeline visually:
-
-```bash
-npm run serve:dashboard   # launch the TUI
-npm run build:dashboard   # optional: build the standalone binary
-```
-
-Features: 10 filter tabs, 8 sort modes, grouped/flat view, lazy-loaded previews, inline status changes.
-
-There is also an **experimental web UI** (alpha and opt-in: nothing runs unless you start it): see [`web/README.md`](web/README.md).
-
-## Project Structure
-
-```
-career-ops/
-├── AGENTS.md                    # Canonical agent instructions (all CLIs)
-├── CLAUDE.md                    # Claude Code wrapper (imports AGENTS.md)
-├── CODEX.md                     # Codex wrapper (imports AGENTS.md)
-├── OPENCODE.md                  # OpenCode wrapper (imports AGENTS.md)
-├── GEMINI.md                    # Legacy no-op guard to avoid Antigravity duplicate context
-├── cv.md                        # Your CV (create this)
-├── article-digest.md            # Your proof points (optional)
-├── config/
-│   └── profile.example.yml      # Template for your profile
-├── modes/                       # Skill modes
-│   ├── _shared.md               # Shared context (system file; local edit kept unless apply --force)
-│   ├── _profile.md              # Your archetypes and framing (customize this)
-│   ├── oferta.md                # Single evaluation
-│   ├── pdf.md                   # PDF generation
-│   ├── cover.md                 # Cover letter generation
-│   ├── email.md                 # Formal application email drafts
-│   ├── scan.md                  # Portal scanner
-│   ├── batch.md                 # Batch processing
-│   └── ...
-├── templates/
-│   ├── cv-template.html         # ATS-optimized CV template
-│   ├── portals.example.yml      # Scanner config template
-│   └── states.yml               # Canonical statuses
-├── batch/
-│   ├── batch-prompt.md          # Self-contained worker prompt
-│   └── batch-runner.sh          # Orchestrator script
-├── dashboard/                   # Go TUI pipeline viewer
-├── data/                        # Your tracking data (gitignored)
-├── reports/                     # Evaluation reports (gitignored)
-├── output/                      # Generated PDFs (gitignored)
-├── fonts/                       # Space Grotesk + DM Sans
-├── docs/                        # Setup, customization, budget guide, architecture
-└── examples/                    # Sample CV, report, proof points
-```
-
-## External Data Directory (Optional)
-
-By default, user-layer data (such as `cv.md`, `portals.yml`, and `data/` / `reports/` / `output/` folders) lives inside the project root folder. 
-
-To separate your personal data from the code (making it easier to switch branches, pull updates, or test multiple profiles), you can configure an external data directory using the following precedence:
-
-1. **Environment Variables:** Set the `CAREER_OPS_ROOT` or `CAREER_OPS_DATA_DIR` environment variable:
-   ```bash
-   export CAREER_OPS_ROOT=~/my-career-data
-   ```
-2. **Marker File:** Create a `.career-ops-data` file in the repository root containing the path to your data directory.
-3. **Default:** Defaults to the repository root.
-
-Once resolved, all user files are resolved and written relative to that folder, while prompt files and scripts continue to resolve relative to the repository. 
-
-- **Tracker Override:** You can also set `CAREER_OPS_TRACKER` to override the applications tracker file path directly.
-- **Writes:** All write operations (such as merges) canonically target `{DATA_ROOT}/data/applications.md`.
-- **Scanner config:** `portals.yml` is read and validated at `{DATA_ROOT}/portals.yml`, so `node validate-portals.mjs` checks the same file `scan.mjs` reads.
-- **Generated documents:** tailored CVs and cover letters are written under `{DATA_ROOT}/output/`, and the PDF manifest that links them to a report lives at `{DATA_ROOT}/data/pdf-index.tsv`. While `CAREER_OPS_TRACKER` is unset, the tracker workspace that bounds those writes is the data root, not the checkout.
-- **PDFs under a tracker override:** `generate-pdf.mjs` resolves `CAREER_OPS_TRACKER` before it derives the workspace, so with the override set the workspace is the folder that holds that tracker (or the folder above it, when the tracker sits in a `data/` folder). The CV's HTML and every PDF must then sit inside that workspace, and the manifest moves to its `data/pdf-index.tsv`. Cover letters still target `{DATA_ROOT}/output/`, so they are refused when that folder falls outside the tracker's workspace.
-- **Code layer stays put:** `node_modules/`, `providers/`, `modes/` and the scripts themselves always resolve against the repository, never the data root.
-
-The Go dashboard TUI, Node.js scripts, and AI agent modes all automatically respect this resolution hierarchy.
-
-
-## Tech Stack
-
-![Claude Code](https://img.shields.io/badge/Claude_Code-000?style=flat&logo=anthropic&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat&logo=node.js&logoColor=white)
-![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=flat&logo=playwright&logoColor=white)
-![Go](https://img.shields.io/badge/Go-00ADD8?style=flat&logo=go&logoColor=white)
-![Bubble Tea](https://img.shields.io/badge/Bubble_Tea-FF75B5?style=flat&logo=go&logoColor=white)
-
-- **Agent**: AI coding CLI with shared skills and modes (`AGENTS.md` + CLI wrapper)
-- **PDF**: Playwright + HTML template
-- **Cover letters**: HTML template + Playwright (A4 PDF, same pipeline as CVs)
-- **Scanner**: Playwright + Greenhouse API + WebSearch
-- **Dashboard**: Go + Bubble Tea + Lipgloss (Catppuccin Mocha theme)
-- **Data**: Markdown tables + YAML config + TSV batch files
-
-<p align="center">
-  <a href="https://github.com/career-ops-hq/career-ops/releases/latest"><img src="docs/npm-badge.svg" alt="Latest release"></a>
-</p>
-
-<p align="center">
-  <a href="https://claude.com/claude-code"><img src="https://img.shields.io/badge/Built_with-Claude_Code-000?style=for-the-badge&logo=anthropic&logoColor=white" alt="Built with Claude Code"></a>
-</p>
-
-<p align="center">
-  <sub>Also runs on any agent-skill-standard CLI. See <a href="docs/SUPPORTED_CLIS.md">Supported CLIs</a>.</sub><br>
-  <img src="https://img.shields.io/badge/Claude_Code-000?style=flat&logo=anthropic&logoColor=white" alt="Claude Code">
-  <img src="https://img.shields.io/badge/OpenCode-111827?style=flat&logo=terminal&logoColor=white" alt="OpenCode">
-  <img src="https://img.shields.io/badge/Antigravity_CLI-4285F4?style=flat&logo=google&logoColor=white" alt="Antigravity CLI">
-  <img src="https://img.shields.io/badge/Codex-412991?style=flat&logo=openai&logoColor=white" alt="Codex">
-  <img src="https://img.shields.io/badge/Qwen-615CED?style=flat" alt="Qwen">
-  <img src="https://img.shields.io/badge/Kimi-FF4B4B?style=flat" alt="Kimi">
-  <img src="https://img.shields.io/badge/GitHub_Copilot-000?style=flat&logo=githubcopilot&logoColor=white" alt="GitHub Copilot">
-  <img src="https://img.shields.io/badge/Grok_Build_CLI-000?style=flat&logo=x&logoColor=white" alt="Grok Build CLI">
-  <img src="https://img.shields.io/badge/Pi-4B3F72?style=flat" alt="Pi">
-  <img src="https://img.shields.io/badge/Oh_My_Pi-4B3F72?style=flat" alt="Oh My Pi">
-  <br>
-  <img src="https://img.shields.io/badge/Node.js-339933?style=flat&logo=node.js&logoColor=white" alt="Node.js">
-  <img src="https://img.shields.io/badge/Go-00ADD8?style=flat&logo=go&logoColor=white" alt="Go">
-  <img src="https://img.shields.io/badge/Playwright-2EAD33?style=flat&logo=playwright&logoColor=white" alt="Playwright">
-  <img src="https://img.shields.io/badge/Bubble_Tea-FF75B5?style=flat&logo=go&logoColor=white" alt="Bubble Tea">
-  <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT">
-  <a href="TRADEMARK.md"><img src="https://img.shields.io/badge/Trademark-Policy-blue.svg" alt="Trademark Policy"></a>
-</p>
-
-## Also Open Source
-
-- **[cv-santiago](https://github.com/santifer/cv-santiago)** -- The portfolio website (santifer.io) with AI chatbot, LLMOps dashboard, and case studies. If you need a portfolio to showcase alongside your job search, fork it and make it yours.
-
-## FAQ
-
-**What is career-ops?**
-career-ops ([career-ops.org](https://career-ops.org), also known as **careerops**) is an open-source AI job search that runs locally in your AI coding CLI (Claude Code, Codex, OpenCode and others) and leaves every decision to you. It evaluates job offers against your CV, generates ATS-tailored PDFs, finds the right person to contact, and tracks everything in one place: you always have the final call. It is the first reference implementation of the [CareerOps Manifesto](https://career-ops.org/manifesto).
-
-**Can the tailored CV invent things?**
-It must not, and the prompts say so: reformulate, never fabricate. `generate-pdf` blocks a CV whose numbers or facts are missing from your sources, unless you pass `--skip-fact-check`. The `pdf` mode also runs `cv-title-check.mjs`, which compares each job title in the tailored CV with the title cv.md gives the same job (matched by company and dates) and asks you to keep or revert any that differ. It warns rather than blocks, because reframing a title is sometimes your call. Nothing judges rewording yet: [#1411](https://github.com/career-ops-hq/career-ops/issues/1411) (fail-closed faithfulness check) tracks that. Until then, read every CV before you send it. The [Legal Disclaimer](LEGAL_DISCLAIMER.md) says the same in longer words.
-
-**Can I run career-ops for free, or on a cheaper / local model?**
-Yes. career-ops is CLI-agnostic and runs on free and local models (OpenRouter free models, Ollama or any OpenAI-compatible endpoint), so you are not tied to a paid subscription. See [docs/RUNNING_ON_A_BUDGET.md](docs/RUNNING_ON_A_BUDGET.md) for the full setup.
-
-**I pay for Claude Pro/Max but career-ops is burning API credits. Why?**
-Because an `ANTHROPIC_API_KEY` in your environment takes precedence over your logged-in subscription: the CLI uses the key and bills per token. Run `echo $ANTHROPIC_API_KEY`, and if it prints anything, remove it from your shell profile, restart the terminal and run `/login`. Batch mode is the exception, since `claude -p` workers do not use the interactive login: run `claude setup-token` once and export the result as `CLAUDE_CODE_OAUTH_TOKEN`. Full walkthrough in [docs/RUNNING_ON_A_BUDGET.md](docs/RUNNING_ON_A_BUDGET.md#2b-already-paying-for-a-subscription-make-sure-you-are-using-it).
-
-**Which AI CLIs does career-ops work with?**
-career-ops runs on any major AI coding CLI (Claude Code, Codex, Gemini / Antigravity, OpenCode, Grok, Qwen and more) through the open Agent Skill Standard, so it is never locked to a single vendor. Use the CLI you already have.
-
-**How do I install career-ops on Windows?**
-career-ops runs on Windows. Platform-specific setup and the known sharp edges (Git Bash discovery, line endings, Task Scheduler) are in [docs/WINDOWS.md](docs/WINDOWS.md). If skills fail to load with a symlink error during install, the fix is in [docs/FAQ.md](docs/FAQ.md). Full steps are in [docs/SETUP.md](docs/SETUP.md). On NixOS, use the flake dev shell instead of `npx playwright install`; see [docs/NIXOS.md](docs/NIXOS.md).
-
-**Does career-ops auto-apply to jobs for me?**
-No. career-ops is a filter, not a spray-and-pray auto-applier. The AI evaluates, ranks and drafts; you review and decide. It drafts and fills; it never submits. You press Submit. That human-in-the-loop design is the whole point.
-
-**Is career-ops free and open source?**
-Yes. career-ops is free and open source, and for the candidate it always will be. It is the first reference implementation of the [CareerOps Manifesto](https://career-ops.org/manifesto). Read it, and if it says what you believe, sign it.
-
-## About the Author
-
-I'm [Santiago Fernández de Valderrama Aparicio](https://santifer.io/about) (santifer), a former founder: I built and sold a business that still runs with my name on it. I built career-ops to manage my own job search, and it worked: it landed me a Head of Applied AI role. Six months later I left that role to focus on building career-ops full time.
-
-Curious how a repo this size is maintained with a fleet of AI agents and a human deciding every merge? Read [Agentic maintenance: how career-ops is run by a fleet of AI agents](https://santifer.io/ai-agent-fleet).
-
-My portfolio and other open source projects → [santifer.io](https://santifer.io)
-
-Wikidata: [Santiago Fernández de Valderrama Aparicio](https://www.wikidata.org/wiki/Q138710224) · [career-ops](https://www.wikidata.org/wiki/Q139007988).
-
-## Disclaimer
-
-**career-ops is a local, open-source tool, NOT a hosted service.** By using this software, you acknowledge:
-
-1. **You control your data.** Your CV, contact info, and personal data stay on your machine and are sent directly to the AI provider you choose (Anthropic, OpenAI, etc.) and to the employers you apply to. We do not collect or store them. If you choose to search the career-ops Map, its server receives your search filters, never your CV: see [What leaves your computer](#what-leaves-your-computer).
-2. **You control the AI.** The default prompts instruct the AI not to auto-submit applications, but AI models can behave unpredictably. If you modify the prompts or use different models, you do so at your own risk. **Always review AI-generated content for accuracy before submitting.**
-3. **You comply with third-party ToS.** You must use this tool in accordance with the Terms of Service of the career portals you interact with (Greenhouse, Lever, Workday, LinkedIn, etc.). Do not use this tool to spam employers or overwhelm ATS systems.
-4. **No guarantees.** Evaluations are recommendations, not truth. AI models may hallucinate skills or experience. The authors are not liable for employment outcomes, rejected applications, account restrictions, or any other consequences.
-
-See [LEGAL_DISCLAIMER.md](LEGAL_DISCLAIMER.md) for full details. This software is provided under the [MIT License](LICENSE) "as is", without warranty of any kind.
-
-## Contributors
-
-<a href="https://github.com/career-ops-hq/career-ops/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=career-ops-hq/career-ops&v=2" />
-</a>
-
-Every person who has shipped code, docs, translations or tests is listed in
-[CONTRIBUTORS.md](CONTRIBUTORS.md), including non-code contributions, which
-the graph above cannot show.
-
-Got hired using career-ops? [Share your story!](https://github.com/career-ops-hq/career-ops/issues/new?template=i-got-hired.yml)
-
-## License & Trademark
-
-**career-ops is free and open source (MIT).** The license lets anyone use, change and even sell copies, but the project does not charge for career-ops, and nobody sells it on its behalf. The official sources are github.com/career-ops-hq/career-ops and career-ops.org. The job-search numbers in this README are those of the author, Santiago Fernández de Valderrama Aparicio. He has not agreed to their use to promote any other product.
-
-The code is licensed under [MIT](LICENSE). The "career-ops" name and
-brand are governed by the [Trademark Policy](TRADEMARK.md), permissive
-for community use, reserved for commercial product naming and
-endorsement.
-
-Code is MIT; data in [`employers/`](employers/) is [CC BY 4.0](employers/LICENSE).
-
-## Star history
-
-<p align="center">
-  <a href="https://warpchart.dev/hq">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://warpchart.dev/api/chart?theme=dark&v=3">
-      <img alt="Live star telemetry of career-ops-hq/career-ops" src="https://warpchart.dev/api/chart?theme=light&v=3" loading="lazy">
-    </picture>
-  </a>
-</p>
-
-<p align="center"><sub>Created and maintained by <a href="https://santifer.io">Santiago Fernández de Valderrama Aparicio</a> (<a href="https://github.com/santifer">@santifer</a>)</sub></p>
-
-## Let's Connect
-
-[![Website](https://img.shields.io/badge/santifer.io-000?style=for-the-badge&logo=safari&logoColor=white)](https://santifer.io)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/santifer)
-[![X](https://img.shields.io/badge/X-000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/santifer)
-[![Discord](https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/8pRpHETxa4)
-[![Email](https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:hi@santifer.io)
+- **Choosing platforms:** macOS runners cost 10× the minutes on private repos, so the `platforms` input lets you build only what you need.
+- **Signing (optional):**
+  - macOS: add `APPLE_CERTIFICATE`, `APPLE_CERTIFICATE_PASSWORD` and `APPLE_SIGNING_IDENTITY`. For notarisation, also add `APPLE_ID`, `APPLE_PASSWORD` and `APPLE_TEAM_ID`.
+  - Windows: add `WINDOWS_CERTIFICATE` and `WINDOWS_CERTIFICATE_PASSWORD`.
+  - With none of these set, builds succeed but are unsigned, so Gatekeeper and SmartScreen warn on first open.
+
+## Status and roadmap
+
+| Milestone | State |
+|---|---|
+| M0: Tauri shell shows career-ops' web UI | ✅ done |
+| M1: setup wizard (Node, git, engine, Chromium, data folder, AI CLI, doctor) | ✅ done |
+| M2: sign-in terminal, signed-in status, system-browser PDFs, Windows Job Object, installers | ✅ done (macOS tested end to end) |
+| Windows | ✅ builds in CI and passes the install-and-launch smoke test · ⏳ full interactive run |
+| M3: in-app updates via career-ops' `update-system.mjs` | ⏳ next |
+| Code signing | ⏳ needs certificates |
+| Name and brand permission, and where the app should live | ⏳ [Discussion #8919](https://github.com/career-ops-hq/career-ops/discussions/8919) |
+
+For details and test evidence, see [`docs/status/LEAN-CHECKPOINT.md`](docs/status/LEAN-CHECKPOINT.md). For the research and the full plan, see [`docs/research/plan.md`](docs/research/plan.md).
+
+## Design rules
+
+1. **Never change career-ops.** No patches and no new data formats. The app runs career-ops' own commands and respects its [User / System layer contract](https://github.com/career-ops-hq/career-ops/blob/main/DATA_CONTRACT.md).
+2. **Use career-ops' own switches.** For example `CAREER_OPS_ROOT`, `CAREER_OPS_BROWSER_AUTODETECT`, `remember-cli.mjs` and `doctor.mjs --json`.
+3. **Stay local.** Nothing is hosted, and the server listens on loopback only.
+4. **Leave nothing behind.** Every process the app starts stops when the app stops.
+5. **Use career-ops' look.** Its design tokens, with brand orange `#dd7627` and dark text on orange for AA contrast. There's no other accent colour.
+
+## License
+
+[MIT](LICENSE) © 2026 Ankit Parekh.
+
+career-ops is MIT-licensed by its authors, and its name and brand belong to its maintainer. xterm.js is MIT-licensed by its authors (see [`app/ui/vendor/xterm/LICENSE`](app/ui/vendor/xterm/LICENSE)).
