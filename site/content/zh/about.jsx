@@ -34,7 +34,7 @@ export default function Content() {
           <li><a href="https://tauri.app" rel="noopener">Tauri</a>{"、"}<a href="https://xtermjs.org" rel="noopener">xterm.js</a>{" 和 "}<a href="https://github.com/wez/wezterm/tree/main/pty" rel="noopener">portable-pty</a></li>
           <li>由 Ankit Parekh 在 Claude Code 的协助下开发，采用 MIT 许可。</li>
         </ul>
-        <p><a className="btn btn-brand" href="https://github.com/AnkitParekh007/career-ops-desk" rel="noopener">在 GitHub 上查看源码</a></p>
+        <p><a className="btn btn-brand" href="https://github.com/ops-universe-hq/career-ops" rel="noopener">在 GitHub 上查看源码</a></p>
       </div>
     </section>
     </>

@@ -9,7 +9,7 @@ export default function Content() {
     <h1>Windows'ta kurulum</h1>
     <p className="lede">64 bit Windows 10 ve 11 için 3,3 MB'lık bir yükleyici. Yalnızca kullanıcı hesabın için kurulur; bu yüzden yönetici parolası gerekmez.</p>
     <div className="callout note">
-      <p><strong>Windows durumu:</strong>{" yükleyici, GitHub'ın Windows makinelerinde otomatik olarak derleniyor ve test ediliyor: kurulum, başlatma ve temiz çıkış. Gerçek bir bilgisayarda kurulumun, girişin ve PDF'lerin elle tam testi henüz yapılmadı. Bir şey ters giderse lütfen "}<a href="https://github.com/AnkitParekh007/career-ops-desk/issues/new" rel="noopener">bir issue aç</a>.</p>
+      <p><strong>Windows durumu:</strong>{" yükleyici, GitHub'ın Windows makinelerinde otomatik olarak derleniyor ve test ediliyor: kurulum, başlatma ve temiz çıkış. Gerçek bir bilgisayarda kurulumun, girişin ve PDF'lerin elle tam testi henüz yapılmadı. Bir şey ters giderse lütfen "}<a href="https://github.com/ops-universe-hq/career-ops/issues/new" rel="noopener">bir issue aç</a>.</p>
     </div>
     <h2 id="install">Kurulum<a className="anchor" href="#install" aria-label="Bu bölümün bağlantısı">#</a></h2>
     <ol className="step-list">

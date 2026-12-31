@@ -9,7 +9,7 @@ export default function Content() {
       <div className="wrap">
         <p className="eyebrow" data-reveal="">{"Feuille de route et journal des modifications"}</p>
         <h1 className="split"><span className="split-line"><span>Construit au grand jour,</span></span><span className="split-line"><span><em>une étape à la fois.</em></span></span></h1>
-        <p className="lede" data-reveal="" style={{"--i":"2"}}>{"Voici où en est le projet aujourd'hui et ce qui vient ensuite. Pour le journal détaillé et les preuves de test, consultez le "}<a href="https://github.com/AnkitParekh007/career-ops-desk/blob/main/docs/status/LEAN-CHECKPOINT.md" rel="noopener">point d'étape sur GitHub</a>.</p>
+        <p className="lede" data-reveal="" style={{"--i":"2"}}>{"Voici où en est le projet aujourd'hui et ce qui vient ensuite. Pour le journal détaillé et les preuves de test, consultez le "}<a href="https://github.com/ops-universe-hq/career-ops/blob/main/docs/status/LEAN-CHECKPOINT.md" rel="noopener">point d'étape sur GitHub</a>.</p>
       </div>
     </section>
     <section className="section" style={{"paddingTop":"0"}}>
@@ -39,7 +39,7 @@ export default function Content() {
             <span className="tl-tag">Publié · 0.1.0</span>
             <h3>Première préversion</h3>
             <ul>
-              <li>{"Installateurs macOS (Apple silicon et Intel) et Windows sur "}<a href="https://github.com/AnkitParekh007/career-ops-desk/releases/latest" rel="noopener">GitHub Releases</a>, avec sommes de contrôle SHA-256</li>
+              <li>{"Installateurs macOS (Apple silicon et Intel) et Windows sur "}<a href="https://github.com/ops-universe-hq/career-ops/releases/latest" rel="noopener">GitHub Releases</a>, avec sommes de contrôle SHA-256</li>
               <li>{"Compilé et publié par la CI à partir d'un tag "}<code>desk-v*</code></li>
               <li>Non signé pour l'instant : les guides d'installation expliquent comment l'ouvrir la première fois</li>
             </ul>

@@ -23,7 +23,7 @@ export default function Content() {
     </ol>
     <p>{"You only need to do this once. On older macOS versions you can also Control-click the app and choose "}<strong>Open</strong>.</p>
     <div className="callout">
-      <p>{"Only do this for a copy you downloaded from this project's "}<a href="https://github.com/AnkitParekh007/career-ops-desk/releases" rel="noopener">GitHub Releases</a>{" or built yourself."}</p>
+      <p>{"Only do this for a copy you downloaded from this project's "}<a href="https://github.com/ops-universe-hq/career-ops/releases" rel="noopener">GitHub Releases</a>{" or built yourself."}</p>
     </div>
     <h2 id="git-on-macos">git on macOS<a className="anchor" href="#git-on-macos" aria-label="Link to this section">#</a></h2>
     <p>{"career-ops is downloaded with git. If git isn't installed, the Install step offers to install Apple's "}<strong>Command Line Tools</strong>{", which include it. A system window opens; click "}<strong>Install</strong>{" and wait a few minutes, then click "}<strong>Check again</strong>.</p>

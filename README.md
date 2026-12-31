@@ -6,13 +6,13 @@
 
 **A desktop app for [career-ops](https://github.com/career-ops-hq/career-ops). Install it, click through setup, and use career-ops without opening a terminal.**
 
-[![desktop-build](https://github.com/AnkitParekh007/career-ops-desk/actions/workflows/desktop-build.yml/badge.svg)](https://github.com/AnkitParekh007/career-ops-desk/actions/workflows/desktop-build.yml)
+[![tests](https://github.com/ops-universe-hq/career-ops/actions/workflows/test.yml/badge.svg)](https://github.com/ops-universe-hq/career-ops/actions/workflows/test.yml)
 ![Tauri 2](https://img.shields.io/badge/Tauri-2.13-dd7627)
 ![Rust](https://img.shields.io/badge/Rust-stable-dd7627)
 ![macOS | Windows](https://img.shields.io/badge/macOS%20%7C%20Windows-supported-dd7627)
 ![License: MIT](https://img.shields.io/badge/license-MIT-dd7627)
 
-**[Website & docs](https://ankitparekh007.github.io/career-ops-desk/)** · [Download](https://ankitparekh007.github.io/career-ops-desk/download/) · [Quick start](https://ankitparekh007.github.io/career-ops-desk/docs/)
+**[Website & docs](https://career-ops.ankit-parekh.dev/)** · [Download](https://career-ops.ankit-parekh.dev/download/) · [Quick start](https://career-ops.ankit-parekh.dev/docs/)
 
 <img src="docs/images/main.jpg" width="860" alt="career-ops running inside the career-ops desk window">
 

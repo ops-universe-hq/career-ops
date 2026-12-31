@@ -9,7 +9,7 @@ export default function Content() {
       <div className="wrap">
         <p className="eyebrow" data-reveal="">{"Roadmap e changelog"}</p>
         <h1 className="split"><span className="split-line"><span>Construído às claras,</span></span><span className="split-line"><span><em>um marco de cada vez.</em></span></span></h1>
-        <p className="lede" data-reveal="" style={{"--i":"2"}}>{"Veja onde o projeto está hoje e o que vem a seguir. Para o registro detalhado e as evidências de teste, consulte o "}<a href="https://github.com/AnkitParekh007/career-ops-desk/blob/main/docs/status/LEAN-CHECKPOINT.md" rel="noopener">checkpoint no GitHub</a>.</p>
+        <p className="lede" data-reveal="" style={{"--i":"2"}}>{"Veja onde o projeto está hoje e o que vem a seguir. Para o registro detalhado e as evidências de teste, consulte o "}<a href="https://github.com/ops-universe-hq/career-ops/blob/main/docs/status/LEAN-CHECKPOINT.md" rel="noopener">checkpoint no GitHub</a>.</p>
       </div>
     </section>
     <section className="section" style={{"paddingTop":"0"}}>
@@ -39,7 +39,7 @@ export default function Content() {
             <span className="tl-tag">Lançado · 0.1.0</span>
             <h3>Primeira versão de prévia</h3>
             <ul>
-              <li>{"Instaladores para macOS (Apple silicon e Intel) e Windows no "}<a href="https://github.com/AnkitParekh007/career-ops-desk/releases/latest" rel="noopener">GitHub Releases</a>, com checksums SHA-256</li>
+              <li>{"Instaladores para macOS (Apple silicon e Intel) e Windows no "}<a href="https://github.com/ops-universe-hq/career-ops/releases/latest" rel="noopener">GitHub Releases</a>, com checksums SHA-256</li>
               <li>{"Compilado e publicado pela CI a partir de uma tag "}<code>desk-v*</code></li>
               <li>Sem assinatura por enquanto: os guias de instalação mostram como abrir na primeira vez</li>
             </ul>

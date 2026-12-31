@@ -23,7 +23,7 @@ export default function Content() {
     </ol>
     <p>{"Das musst du nur einmal tun. Bei älteren macOS-Versionen kannst du die App auch mit gedrückter Control-Taste anklicken und "}<strong>Open</strong>{" (Öffnen) wählen."}</p>
     <div className="callout">
-      <p>{"Tu das nur für eine Kopie, die du von den "}<a href="https://github.com/AnkitParekh007/career-ops-desk/releases" rel="noopener">GitHub Releases</a>{" dieses Projekts heruntergeladen oder selbst gebaut hast."}</p>
+      <p>{"Tu das nur für eine Kopie, die du von den "}<a href="https://github.com/ops-universe-hq/career-ops/releases" rel="noopener">GitHub Releases</a>{" dieses Projekts heruntergeladen oder selbst gebaut hast."}</p>
     </div>
     <h2 id="git-on-macos">git unter macOS<a className="anchor" href="#git-on-macos" aria-label="Link zu diesem Abschnitt">#</a></h2>
     <p>{"career-ops wird mit git heruntergeladen. Ist git nicht installiert, bietet der Installationsschritt an, die "}<strong>Command Line Tools</strong>{" von Apple zu installieren, die es enthalten. Ein Systemfenster öffnet sich; klicke auf "}<strong>Install</strong>{", warte ein paar Minuten und klicke dann auf "}<strong>Check again</strong>{"."}</p>

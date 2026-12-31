@@ -27,7 +27,7 @@ export default function Content() {
     <h2 id="builds">Builds<a className="anchor" href="#builds" aria-label="Link to this section">#</a></h2>
     <p>Installers are built from this public repository by GitHub Actions, so anyone can read the workflow. Code signing (Apple notarisation and Windows Authenticode) is already wired in and will switch on once certificates are added.</p>
     <h2 id="reporting-a-problem">Reporting a problem<a className="anchor" href="#reporting-a-problem" aria-label="Link to this section">#</a></h2>
-    <p>{"Found a security issue? Please use GitHub's "}<a href="https://github.com/AnkitParekh007/career-ops-desk/security/advisories/new" rel="noopener">private vulnerability report</a>{" rather than a public issue."}</p>
+    <p>{"Found a security issue? Please use GitHub's "}<a href="https://github.com/ops-universe-hq/career-ops/security/advisories/new" rel="noopener">private vulnerability report</a>{" rather than a public issue."}</p>
     </>
   );
 }

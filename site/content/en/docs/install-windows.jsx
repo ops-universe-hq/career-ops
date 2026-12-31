@@ -9,7 +9,7 @@ export default function Content() {
     <h1>Install on Windows</h1>
     <p className="lede">A 3.3 MB installer for 64-bit Windows 10 and 11. It installs just for your user account, so no administrator password is needed.</p>
     <div className="callout note">
-      <p><strong>Windows status:</strong>{" the installer is built and tested automatically on GitHub's Windows machines: install, launch and clean exit. A full hands-on test of setup, sign-in and PDFs on a real PC is still to come. If something goes wrong, please "}<a href="https://github.com/AnkitParekh007/career-ops-desk/issues/new" rel="noopener">open an issue</a>.</p>
+      <p><strong>Windows status:</strong>{" the installer is built and tested automatically on GitHub's Windows machines: install, launch and clean exit. A full hands-on test of setup, sign-in and PDFs on a real PC is still to come. If something goes wrong, please "}<a href="https://github.com/ops-universe-hq/career-ops/issues/new" rel="noopener">open an issue</a>.</p>
     </div>
     <h2 id="install">Install<a className="anchor" href="#install" aria-label="Link to this section">#</a></h2>
     <ol className="step-list">

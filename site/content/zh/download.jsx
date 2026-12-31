@@ -29,7 +29,7 @@ export default function Content() {
               <li>提供 Apple silicon（M 系列）和 Intel 两种版本</li>
               <li>拖入“应用程序”即可安装的 DMG</li>
             </ul>
-            <div className="btn-row"><a className="btn btn-brand magnetic" href="https://github.com/AnkitParekh007/career-ops-desk/releases/latest/download/career-ops-desk-macos-apple-silicon.dmg">Apple silicon (M1+)</a>{" "}<a className="btn btn-ghost" href="https://github.com/AnkitParekh007/career-ops-desk/releases/latest/download/career-ops-desk-macos-intel.dmg">Intel Mac</a>{" "}<Link className="btn btn-ghost" href="/docs/install-macos/">安装指南</Link></div>
+            <div className="btn-row"><a className="btn btn-brand magnetic" href="https://github.com/ops-universe-hq/career-ops/releases/latest/download/career-ops-desk-macos-apple-silicon.dmg">Apple silicon (M1+)</a>{" "}<a className="btn btn-ghost" href="https://github.com/ops-universe-hq/career-ops/releases/latest/download/career-ops-desk-macos-intel.dmg">Intel Mac</a>{" "}<Link className="btn btn-ghost" href="/docs/install-macos/">安装指南</Link></div>
           </article>
           <article className="dl-card" data-os-card="windows">
             <span className="badge-me">你的系统</span>
@@ -44,13 +44,13 @@ export default function Content() {
               <li>安装包仅 3.3 MB，只为当前用户安装，无需管理员权限</li>
               <li>如果缺少 Microsoft 的 WebView2 运行时，会自动获取</li>
             </ul>
-            <div className="btn-row"><a className="btn btn-brand magnetic" href="https://github.com/AnkitParekh007/career-ops-desk/releases/latest/download/career-ops-desk-windows-x64-setup.exe">下载 Windows 版</a>{" "}<Link className="btn btn-ghost" href="/docs/install-windows/">安装指南</Link></div>
+            <div className="btn-row"><a className="btn btn-brand magnetic" href="https://github.com/ops-universe-hq/career-ops/releases/latest/download/career-ops-desk-windows-x64-setup.exe">下载 Windows 版</a>{" "}<Link className="btn btn-ghost" href="/docs/install-windows/">安装指南</Link></div>
           </article>
         </div>
         <div className="callout" data-reveal="">
           <div>
             <p><strong>早期预览版。</strong>{"安装包尚未进行代码签名，因此首次打开应用时，macOS 和 Windows 会显示警告。安装指南会告诉你如何绕过它。"}</p>
-            <p>{"不确定自己用的是哪种 Mac？打开苹果菜单 → "}<strong>关于本机</strong>{"：如果显示“芯片：Apple M…”，就是 Apple silicon。每个文件及其 SHA-256 校验和都列在"}<a href="https://github.com/AnkitParekh007/career-ops-desk/releases/latest" rel="noopener">发布页面</a>{"上，你也可以"}<Link href="/docs/build-from-source/">自行构建</Link>。</p>
+            <p>{"不确定自己用的是哪种 Mac？打开苹果菜单 → "}<strong>关于本机</strong>{"：如果显示“芯片：Apple M…”，就是 Apple silicon。每个文件及其 SHA-256 校验和都列在"}<a href="https://github.com/ops-universe-hq/career-ops/releases/latest" rel="noopener">发布页面</a>{"上，你也可以"}<Link href="/docs/build-from-source/">自行构建</Link>。</p>
           </div>
         </div>
         <div className="section-head" style={{"marginTop":"96px"}}>

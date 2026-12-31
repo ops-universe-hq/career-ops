@@ -38,7 +38,7 @@ export default function Content() {
     <h2 id="start-fresh">Sıfırdan başla<a className="anchor" href="#start-fresh" aria-label="Bu bölümün bağlantısı">#</a></h2>
     <p>Uygulamadan çık ve uygulama verisi klasörünü sil (<code>~/Library/Application Support/app.careerdesk.desktop</code>{" veya "}<code>%APPDATA%\app.careerdesk.desktop</code>). Kurulum bir sonraki sefer yeniden çalışır. Dosyalarının klasörüne dokunulmaz.</p>
     <h2 id="still-stuck">Hâlâ takıldın mı?<a className="anchor" href="#still-stuck" aria-label="Bu bölümün bağlantısı">#</a></h2>
-    <p><a href="https://github.com/AnkitParekh007/career-ops-desk/issues/new" rel="noopener">Bir issue aç</a>{"; işletim sistemini, nelere tıkladığını ve "}<code>engine.log</code>{" dosyasının son 30 satırını ekle. Önce kişisel olan her şeyi sil."}</p>
+    <p><a href="https://github.com/ops-universe-hq/career-ops/issues/new" rel="noopener">Bir issue aç</a>{"; işletim sistemini, nelere tıkladığını ve "}<code>engine.log</code>{" dosyasının son 30 satırını ekle. Önce kişisel olan her şeyi sil."}</p>
     </>
   );
 }

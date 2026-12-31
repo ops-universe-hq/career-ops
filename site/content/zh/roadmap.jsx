@@ -9,7 +9,7 @@ export default function Content() {
       <div className="wrap">
         <p className="eyebrow" data-reveal="">{"路线图与更新日志"}</p>
         <h1 className="split"><span className="split-line"><span>公开构建，</span></span><span className="split-line"><span><em>一次一个里程碑。</em></span></span></h1>
-        <p className="lede" data-reveal="" style={{"--i":"2"}}>{"这里是项目目前的进展，以及接下来的计划。详细日志和测试证据，请见 "}<a href="https://github.com/AnkitParekh007/career-ops-desk/blob/main/docs/status/LEAN-CHECKPOINT.md" rel="noopener">GitHub 上的检查点文档</a>。</p>
+        <p className="lede" data-reveal="" style={{"--i":"2"}}>{"这里是项目目前的进展，以及接下来的计划。详细日志和测试证据，请见 "}<a href="https://github.com/ops-universe-hq/career-ops/blob/main/docs/status/LEAN-CHECKPOINT.md" rel="noopener">GitHub 上的检查点文档</a>。</p>
       </div>
     </section>
     <section className="section" style={{"paddingTop":"0"}}>
@@ -39,7 +39,7 @@ export default function Content() {
             <span className="tl-tag">已发布 · 0.1.0</span>
             <h3>首个预览版</h3>
             <ul>
-              <li>{"macOS（Apple silicon 和 Intel）与 Windows 安装包已发布在 "}<a href="https://github.com/AnkitParekh007/career-ops-desk/releases/latest" rel="noopener">GitHub Releases</a>，并附有 SHA-256 校验和</li>
+              <li>{"macOS（Apple silicon 和 Intel）与 Windows 安装包已发布在 "}<a href="https://github.com/ops-universe-hq/career-ops/releases/latest" rel="noopener">GitHub Releases</a>，并附有 SHA-256 校验和</li>
               <li>{"由 CI 根据 "}<code>desk-v*</code>{" 标签构建并发布"}</li>
               <li>暂未签名：安装指南会告诉你首次如何打开</li>
             </ul>

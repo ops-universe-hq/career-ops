@@ -9,7 +9,7 @@ export default function Content() {
       <div className="wrap">
         <p className="eyebrow" data-reveal="">{"Roadmap & changelog"}</p>
         <h1 className="split"><span className="split-line"><span>Built in the open,</span></span><span className="split-line"><span><em>one milestone at a time.</em></span></span></h1>
-        <p className="lede" data-reveal="" style={{"--i":"2"}}>{"Here's where the project is today and what comes next. For the detailed log and test evidence, see the "}<a href="https://github.com/AnkitParekh007/career-ops-desk/blob/main/docs/status/LEAN-CHECKPOINT.md" rel="noopener">checkpoint on GitHub</a>.</p>
+        <p className="lede" data-reveal="" style={{"--i":"2"}}>{"Here's where the project is today and what comes next. For the detailed log and test evidence, see the "}<a href="https://github.com/ops-universe-hq/career-ops/blob/main/docs/status/LEAN-CHECKPOINT.md" rel="noopener">checkpoint on GitHub</a>.</p>
       </div>
     </section>
     <section className="section" style={{"paddingTop":"0"}}>
@@ -39,7 +39,7 @@ export default function Content() {
             <span className="tl-tag">Released · 0.1.0</span>
             <h3>First preview release</h3>
             <ul>
-              <li>{"macOS (Apple silicon and Intel) and Windows installers on "}<a href="https://github.com/AnkitParekh007/career-ops-desk/releases/latest" rel="noopener">GitHub Releases</a>, with SHA-256 checksums</li>
+              <li>{"macOS (Apple silicon and Intel) and Windows installers on "}<a href="https://github.com/ops-universe-hq/career-ops/releases/latest" rel="noopener">GitHub Releases</a>, with SHA-256 checksums</li>
               <li>{"Built and published by CI from a "}<code>desk-v*</code>{" tag"}</li>
               <li>Unsigned for now: the install guides show how to open it the first time</li>
             </ul>

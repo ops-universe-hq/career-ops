@@ -9,7 +9,7 @@ export default function Content() {
     <h1>Instalar en Windows</h1>
     <p className="lede">Un instalador de 3.3 MB para Windows 10 y 11 de 64 bits. Se instala solo para tu cuenta de usuario, así que no hace falta contraseña de administrador.</p>
     <div className="callout note">
-      <p><strong>Estado en Windows:</strong>{" el instalador se compila y se prueba automáticamente en las máquinas Windows de GitHub: instalación, inicio y cierre limpio. Aún falta una prueba manual completa de la configuración, el inicio de sesión y los PDFs en un PC real. Si algo sale mal, por favor "}<a href="https://github.com/AnkitParekh007/career-ops-desk/issues/new" rel="noopener">abre una incidencia</a>.</p>
+      <p><strong>Estado en Windows:</strong>{" el instalador se compila y se prueba automáticamente en las máquinas Windows de GitHub: instalación, inicio y cierre limpio. Aún falta una prueba manual completa de la configuración, el inicio de sesión y los PDFs en un PC real. Si algo sale mal, por favor "}<a href="https://github.com/ops-universe-hq/career-ops/issues/new" rel="noopener">abre una incidencia</a>.</p>
     </div>
     <h2 id="install">Instalación<a className="anchor" href="#install" aria-label="Enlace a esta sección">#</a></h2>
     <ol className="step-list">

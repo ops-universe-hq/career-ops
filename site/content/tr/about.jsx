@@ -34,7 +34,7 @@ export default function Content() {
           <li><a href="https://tauri.app" rel="noopener">Tauri</a>{", "}<a href="https://xtermjs.org" rel="noopener">xterm.js</a>{" ve "}<a href="https://github.com/wez/wezterm/tree/main/pty" rel="noopener">portable-pty</a></li>
           <li>Ankit Parekh tarafından, Claude Code'un yardımıyla geliştirildi. MIT lisanslı.</li>
         </ul>
-        <p><a className="btn btn-brand" href="https://github.com/AnkitParekh007/career-ops-desk" rel="noopener">Kaynak kodu GitHub'da gör</a></p>
+        <p><a className="btn btn-brand" href="https://github.com/ops-universe-hq/career-ops" rel="noopener">Kaynak kodu GitHub'da gör</a></p>
       </div>
     </section>
     </>

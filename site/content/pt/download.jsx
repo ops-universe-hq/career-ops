@@ -29,7 +29,7 @@ export default function Content() {
               <li>Versões para Apple silicon (série M) e Intel</li>
               <li>DMG de arrastar para Aplicativos</li>
             </ul>
-            <div className="btn-row"><a className="btn btn-brand magnetic" href="https://github.com/AnkitParekh007/career-ops-desk/releases/latest/download/career-ops-desk-macos-apple-silicon.dmg">Apple silicon (M1+)</a>{" "}<a className="btn btn-ghost" href="https://github.com/AnkitParekh007/career-ops-desk/releases/latest/download/career-ops-desk-macos-intel.dmg">Mac Intel</a>{" "}<Link className="btn btn-ghost" href="/docs/install-macos/">Guia de instalação</Link></div>
+            <div className="btn-row"><a className="btn btn-brand magnetic" href="https://github.com/ops-universe-hq/career-ops/releases/latest/download/career-ops-desk-macos-apple-silicon.dmg">Apple silicon (M1+)</a>{" "}<a className="btn btn-ghost" href="https://github.com/ops-universe-hq/career-ops/releases/latest/download/career-ops-desk-macos-intel.dmg">Mac Intel</a>{" "}<Link className="btn btn-ghost" href="/docs/install-macos/">Guia de instalação</Link></div>
           </article>
           <article className="dl-card" data-os-card="windows">
             <span className="badge-me">Seu sistema</span>
@@ -44,13 +44,13 @@ export default function Content() {
               <li>Instalador de 3.3 MB, instala só para você, sem precisar de direitos de administrador</li>
               <li>Baixa o runtime WebView2 da Microsoft se ele estiver ausente</li>
             </ul>
-            <div className="btn-row"><a className="btn btn-brand magnetic" href="https://github.com/AnkitParekh007/career-ops-desk/releases/latest/download/career-ops-desk-windows-x64-setup.exe">Baixar para Windows</a>{" "}<Link className="btn btn-ghost" href="/docs/install-windows/">Guia de instalação</Link></div>
+            <div className="btn-row"><a className="btn btn-brand magnetic" href="https://github.com/ops-universe-hq/career-ops/releases/latest/download/career-ops-desk-windows-x64-setup.exe">Baixar para Windows</a>{" "}<Link className="btn btn-ghost" href="/docs/install-windows/">Guia de instalação</Link></div>
           </article>
         </div>
         <div className="callout" data-reveal="">
           <div>
             <p><strong>Prévia inicial.</strong>{" Os instaladores ainda não têm assinatura de código, então o macOS e o Windows mostram um aviso na primeira vez que você abre o app. Os guias de instalação mostram como passar por ele."}</p>
-            <p>{"Não sabe qual Mac você tem? Abra o menu Apple → "}<strong>About This Mac</strong>{" (Sobre este Mac): \"Chip: Apple M…\" significa Apple silicon. Todos os arquivos e seus checksums SHA-256 estão na "}<a href="https://github.com/AnkitParekh007/career-ops-desk/releases/latest" rel="noopener">página de releases</a>{", ou você pode "}<Link href="/docs/build-from-source/">compilar por conta própria</Link>.</p>
+            <p>{"Não sabe qual Mac você tem? Abra o menu Apple → "}<strong>About This Mac</strong>{" (Sobre este Mac): \"Chip: Apple M…\" significa Apple silicon. Todos os arquivos e seus checksums SHA-256 estão na "}<a href="https://github.com/ops-universe-hq/career-ops/releases/latest" rel="noopener">página de releases</a>{", ou você pode "}<Link href="/docs/build-from-source/">compilar por conta própria</Link>.</p>
           </div>
         </div>
         <div className="section-head" style={{"marginTop":"96px"}}>

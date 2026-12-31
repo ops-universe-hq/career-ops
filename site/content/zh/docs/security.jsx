@@ -27,7 +27,7 @@ export default function Content() {
     <h2 id="builds">构建<a className="anchor" href="#builds" aria-label="链接到此节">#</a></h2>
     <p>安装包由 GitHub Actions 根据这个公开仓库构建，因此任何人都可以查看工作流。代码签名（Apple 公证和 Windows Authenticode）已经接入，一旦添加证书就会启用。</p>
     <h2 id="reporting-a-problem">报告问题<a className="anchor" href="#reporting-a-problem" aria-label="链接到此节">#</a></h2>
-    <p>{"发现了安全问题？请使用 GitHub 的"}<a href="https://github.com/AnkitParekh007/career-ops-desk/security/advisories/new" rel="noopener">私密漏洞报告</a>{"，而不是公开提交 issue。"}</p>
+    <p>{"发现了安全问题？请使用 GitHub 的"}<a href="https://github.com/ops-universe-hq/career-ops/security/advisories/new" rel="noopener">私密漏洞报告</a>{"，而不是公开提交 issue。"}</p>
     </>
   );
 }
