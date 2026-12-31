@@ -7,7 +7,7 @@ export default function Content() {
     <>
     <p className="eyebrow">Como usar</p>
     <h1>FAQ</h1>
-    <p className="lede">{"Respostas rápidas. Se a sua não estiver aqui, "}<a href="https://github.com/AnkitParekh007/career-ops-desk/issues" rel="noopener">pergunte no GitHub</a>.</p>
+    <p className="lede">{"Respostas rápidas. Se a sua não estiver aqui, "}<a href="https://github.com/ops-universe-hq/career-ops/issues" rel="noopener">pergunte no GitHub</a>.</p>
     <h2 id="is-this-official-career-ops">Este é o career-ops oficial?<a className="anchor" href="#is-this-official-career-ops" aria-label="Link para esta seção">#</a></h2>
     <p>{"Não. É um projeto independente, com licença MIT, que executa o career-ops sem alterações. Ele foi "}<a href="https://github.com/career-ops-hq/career-ops/discussions/8919" rel="noopener">proposto aos mantenedores do career-ops</a>.</p>
     <h2 id="does-it-change-how-career-ops-works">Ele muda o jeito como o career-ops funciona?<a className="anchor" href="#does-it-change-how-career-ops-works" aria-label="Link para esta seção">#</a></h2>

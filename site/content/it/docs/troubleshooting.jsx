@@ -38,7 +38,7 @@ export default function Content() {
     <h2 id="start-fresh">Ricominciare da capo<a className="anchor" href="#start-fresh" aria-label="Link a questa sezione">#</a></h2>
     <p>Chiudi l'app ed elimina la sua cartella dei dati (<code>~/Library/Application Support/app.careerdesk.desktop</code>{" o "}<code>%APPDATA%\app.careerdesk.desktop</code>). La configurazione verrà eseguita di nuovo la prossima volta. La cartella dei tuoi file non viene toccata.</p>
     <h2 id="still-stuck">Sei ancora bloccato?<a className="anchor" href="#still-stuck" aria-label="Link a questa sezione">#</a></h2>
-    <p><a href="https://github.com/AnkitParekh007/career-ops-desk/issues/new" rel="noopener">Apri una issue</a>{" indicando il tuo sistema operativo, cosa hai cliccato e le ultime 30 righe di "}<code>engine.log</code>. Rimuovi prima qualsiasi dato personale.</p>
+    <p><a href="https://github.com/ops-universe-hq/career-ops/issues/new" rel="noopener">Apri una issue</a>{" indicando il tuo sistema operativo, cosa hai cliccato e le ultime 30 righe di "}<code>engine.log</code>. Rimuovi prima qualsiasi dato personale.</p>
     </>
   );
 }

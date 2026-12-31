@@ -9,7 +9,7 @@ export default function Content() {
       <div className="wrap">
         <p className="eyebrow" data-reveal="">{"Hoja de ruta y cambios"}</p>
         <h1 className="split"><span className="split-line"><span>Construido en abierto,</span></span><span className="split-line"><span><em>un hito cada vez.</em></span></span></h1>
-        <p className="lede" data-reveal="" style={{"--i":"2"}}>{"Así está el proyecto hoy y lo que viene. Para el registro detallado y las pruebas, consulta el "}<a href="https://github.com/AnkitParekh007/career-ops-desk/blob/main/docs/status/LEAN-CHECKPOINT.md" rel="noopener">punto de control en GitHub</a>.</p>
+        <p className="lede" data-reveal="" style={{"--i":"2"}}>{"Así está el proyecto hoy y lo que viene. Para el registro detallado y las pruebas, consulta el "}<a href="https://github.com/ops-universe-hq/career-ops/blob/main/docs/status/LEAN-CHECKPOINT.md" rel="noopener">punto de control en GitHub</a>.</p>
       </div>
     </section>
     <section className="section" style={{"paddingTop":"0"}}>
@@ -39,7 +39,7 @@ export default function Content() {
             <span className="tl-tag">Publicado · 0.1.0</span>
             <h3>Primera versión preliminar</h3>
             <ul>
-              <li>{"Instaladores para macOS (Apple silicon e Intel) y Windows en "}<a href="https://github.com/AnkitParekh007/career-ops-desk/releases/latest" rel="noopener">GitHub Releases</a>, con sumas de verificación SHA-256</li>
+              <li>{"Instaladores para macOS (Apple silicon e Intel) y Windows en "}<a href="https://github.com/ops-universe-hq/career-ops/releases/latest" rel="noopener">GitHub Releases</a>, con sumas de verificación SHA-256</li>
               <li>{"Compilado y publicado por CI a partir de una etiqueta "}<code>desk-v*</code></li>
               <li>Sin firmar por ahora: las guías de instalación explican cómo abrirlo la primera vez</li>
             </ul>

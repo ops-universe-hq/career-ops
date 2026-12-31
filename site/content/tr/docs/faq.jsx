@@ -7,7 +7,7 @@ export default function Content() {
     <>
     <p className="eyebrow">Kullanım</p>
     <h1>SSS</h1>
-    <p className="lede">{"Kısa yanıtlar. Seninki burada yoksa "}<a href="https://github.com/AnkitParekh007/career-ops-desk/issues" rel="noopener">GitHub'da sor</a>.</p>
+    <p className="lede">{"Kısa yanıtlar. Seninki burada yoksa "}<a href="https://github.com/ops-universe-hq/career-ops/issues" rel="noopener">GitHub'da sor</a>.</p>
     <h2 id="is-this-official-career-ops">Bu resmî career-ops mu?<a className="anchor" href="#is-this-official-career-ops" aria-label="Bu bölümün bağlantısı">#</a></h2>
     <p>{"Hayır. career-ops'u değiştirmeden çalıştıran bağımsız, MIT lisanslı bir proje. "}<a href="https://github.com/career-ops-hq/career-ops/discussions/8919" rel="noopener">career-ops geliştiricilerine önerildi</a>.</p>
     <h2 id="does-it-change-how-career-ops-works">career-ops'un çalışma şeklini değiştiriyor mu?<a className="anchor" href="#does-it-change-how-career-ops-works" aria-label="Bu bölümün bağlantısı">#</a></h2>

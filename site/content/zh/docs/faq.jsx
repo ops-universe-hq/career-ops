@@ -7,7 +7,7 @@ export default function Content() {
     <>
     <p className="eyebrow">使用</p>
     <h1>常见问题</h1>
-    <p className="lede">{"快速解答。如果这里没有你的问题，请"}<a href="https://github.com/AnkitParekh007/career-ops-desk/issues" rel="noopener">到 GitHub 上提问</a>。</p>
+    <p className="lede">{"快速解答。如果这里没有你的问题，请"}<a href="https://github.com/ops-universe-hq/career-ops/issues" rel="noopener">到 GitHub 上提问</a>。</p>
     <h2 id="is-this-official-career-ops">这是 career-ops 的官方应用吗？<a className="anchor" href="#is-this-official-career-ops" aria-label="链接到此节">#</a></h2>
     <p>{"不是。它是一个独立的、采用 MIT 许可的项目，原样运行 career-ops。我们已"}<a href="https://github.com/career-ops-hq/career-ops/discussions/8919" rel="noopener">向 career-ops 的维护者提出了这个项目</a>。</p>
     <h2 id="does-it-change-how-career-ops-works">它会改变 career-ops 的工作方式吗？<a className="anchor" href="#does-it-change-how-career-ops-works" aria-label="链接到此节">#</a></h2>

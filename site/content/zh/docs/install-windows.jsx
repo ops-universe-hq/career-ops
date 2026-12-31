@@ -9,7 +9,7 @@ export default function Content() {
     <h1>在 Windows 上安装</h1>
     <p className="lede">适用于 64 位 Windows 10 和 11，安装包仅 3.3 MB。它只为你的用户账户安装，因此不需要管理员密码。</p>
     <div className="callout note">
-      <p><strong>Windows 状态：</strong>{"安装包会在 GitHub 的 Windows 机器上自动构建并测试，包括安装、启动和干净退出。在真实电脑上手动完整测试设置、登录和 PDF 生成这一步还有待完成。如果出了问题，请"}<a href="https://github.com/AnkitParekh007/career-ops-desk/issues/new" rel="noopener">提交一个 issue</a>。</p>
+      <p><strong>Windows 状态：</strong>{"安装包会在 GitHub 的 Windows 机器上自动构建并测试，包括安装、启动和干净退出。在真实电脑上手动完整测试设置、登录和 PDF 生成这一步还有待完成。如果出了问题，请"}<a href="https://github.com/ops-universe-hq/career-ops/issues/new" rel="noopener">提交一个 issue</a>。</p>
     </div>
     <h2 id="install">安装<a className="anchor" href="#install" aria-label="链接到此节">#</a></h2>
     <ol className="step-list">

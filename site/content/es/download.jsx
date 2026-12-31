@@ -29,7 +29,7 @@ export default function Content() {
               <li>Versiones para Apple silicon (serie M) e Intel</li>
               <li>DMG de arrastrar a Aplicaciones</li>
             </ul>
-            <div className="btn-row"><a className="btn btn-brand magnetic" href="https://github.com/AnkitParekh007/career-ops-desk/releases/latest/download/career-ops-desk-macos-apple-silicon.dmg">Apple silicon (M1+)</a>{" "}<a className="btn btn-ghost" href="https://github.com/AnkitParekh007/career-ops-desk/releases/latest/download/career-ops-desk-macos-intel.dmg">Mac con Intel</a>{" "}<Link className="btn btn-ghost" href="/docs/install-macos/">Guía de instalación</Link></div>
+            <div className="btn-row"><a className="btn btn-brand magnetic" href="https://github.com/ops-universe-hq/career-ops/releases/latest/download/career-ops-desk-macos-apple-silicon.dmg">Apple silicon (M1+)</a>{" "}<a className="btn btn-ghost" href="https://github.com/ops-universe-hq/career-ops/releases/latest/download/career-ops-desk-macos-intel.dmg">Mac con Intel</a>{" "}<Link className="btn btn-ghost" href="/docs/install-macos/">Guía de instalación</Link></div>
           </article>
           <article className="dl-card" data-os-card="windows">
             <span className="badge-me">Tu sistema</span>
@@ -44,13 +44,13 @@ export default function Content() {
               <li>Instalador de 3.3 MB, se instala solo para ti, sin permisos de administrador</li>
               <li>Descarga el runtime WebView2 de Microsoft si falta</li>
             </ul>
-            <div className="btn-row"><a className="btn btn-brand magnetic" href="https://github.com/AnkitParekh007/career-ops-desk/releases/latest/download/career-ops-desk-windows-x64-setup.exe">Descargar para Windows</a>{" "}<Link className="btn btn-ghost" href="/docs/install-windows/">Guía de instalación</Link></div>
+            <div className="btn-row"><a className="btn btn-brand magnetic" href="https://github.com/ops-universe-hq/career-ops/releases/latest/download/career-ops-desk-windows-x64-setup.exe">Descargar para Windows</a>{" "}<Link className="btn btn-ghost" href="/docs/install-windows/">Guía de instalación</Link></div>
           </article>
         </div>
         <div className="callout" data-reveal="">
           <div>
             <p><strong>Versión preliminar.</strong>{" Los instaladores aún no están firmados, así que macOS y Windows muestran un aviso la primera vez que abres la app. Las guías de instalación explican cómo superarlo."}</p>
-            <p>{"¿No sabes qué Mac tienes? Abre el menú Apple → "}<strong>About This Mac</strong>{" (Acerca de este Mac): \"Chip: Apple M…\" significa Apple silicon. Cada archivo y su suma de verificación SHA-256 están en la "}<a href="https://github.com/AnkitParekh007/career-ops-desk/releases/latest" rel="noopener">página de la versión</a>{", o puedes "}<Link href="/docs/build-from-source/">compilarla tú mismo</Link>.</p>
+            <p>{"¿No sabes qué Mac tienes? Abre el menú Apple → "}<strong>About This Mac</strong>{" (Acerca de este Mac): \"Chip: Apple M…\" significa Apple silicon. Cada archivo y su suma de verificación SHA-256 están en la "}<a href="https://github.com/ops-universe-hq/career-ops/releases/latest" rel="noopener">página de la versión</a>{", o puedes "}<Link href="/docs/build-from-source/">compilarla tú mismo</Link>.</p>
           </div>
         </div>
         <div className="section-head" style={{"marginTop":"96px"}}>

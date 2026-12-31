@@ -29,7 +29,7 @@ export default function Content() {
               <li>Apple silicon (M serisi) ve Intel sürümleri</li>
               <li>Uygulamalar'a sürükle-bırak DMG</li>
             </ul>
-            <div className="btn-row"><a className="btn btn-brand magnetic" href="https://github.com/AnkitParekh007/career-ops-desk/releases/latest/download/career-ops-desk-macos-apple-silicon.dmg">Apple silicon (M1+)</a>{" "}<a className="btn btn-ghost" href="https://github.com/AnkitParekh007/career-ops-desk/releases/latest/download/career-ops-desk-macos-intel.dmg">Intel Mac</a>{" "}<Link className="btn btn-ghost" href="/docs/install-macos/">Kurulum rehberi</Link></div>
+            <div className="btn-row"><a className="btn btn-brand magnetic" href="https://github.com/ops-universe-hq/career-ops/releases/latest/download/career-ops-desk-macos-apple-silicon.dmg">Apple silicon (M1+)</a>{" "}<a className="btn btn-ghost" href="https://github.com/ops-universe-hq/career-ops/releases/latest/download/career-ops-desk-macos-intel.dmg">Intel Mac</a>{" "}<Link className="btn btn-ghost" href="/docs/install-macos/">Kurulum rehberi</Link></div>
           </article>
           <article className="dl-card" data-os-card="windows">
             <span className="badge-me">Sistemin</span>
@@ -44,13 +44,13 @@ export default function Content() {
               <li>3,3 MB'lık yükleyici, yalnızca senin için kurulur, yönetici hakkı gerekmez</li>
               <li>Eksikse Microsoft'un WebView2 çalışma zamanını indirir</li>
             </ul>
-            <div className="btn-row"><a className="btn btn-brand magnetic" href="https://github.com/AnkitParekh007/career-ops-desk/releases/latest/download/career-ops-desk-windows-x64-setup.exe">Windows için indir</a>{" "}<Link className="btn btn-ghost" href="/docs/install-windows/">Kurulum rehberi</Link></div>
+            <div className="btn-row"><a className="btn btn-brand magnetic" href="https://github.com/ops-universe-hq/career-ops/releases/latest/download/career-ops-desk-windows-x64-setup.exe">Windows için indir</a>{" "}<Link className="btn btn-ghost" href="/docs/install-windows/">Kurulum rehberi</Link></div>
           </article>
         </div>
         <div className="callout" data-reveal="">
           <div>
             <p><strong>Erken önizleme.</strong>{" Yükleyiciler henüz kod imzalı değil; bu yüzden macOS ve Windows uygulamayı ilk açtığında bir uyarı gösterir. Kurulum rehberleri bunun nasıl aşılacağını gösteriyor."}</p>
-            <p>{"Hangi Mac'e sahip olduğundan emin değil misin? Apple menüsü → "}<strong>About This Mac</strong>{" (Bu Mac Hakkında) bölümünü aç: \"Chip: Apple M…\" yazıyorsa Apple silicon'dur. Her dosya ve SHA-256 sağlama toplamı "}<a href="https://github.com/AnkitParekh007/career-ops-desk/releases/latest" rel="noopener">sürüm sayfasında</a>{"; ya da "}<Link href="/docs/build-from-source/">kendin derleyebilirsin</Link>.</p>
+            <p>{"Hangi Mac'e sahip olduğundan emin değil misin? Apple menüsü → "}<strong>About This Mac</strong>{" (Bu Mac Hakkında) bölümünü aç: \"Chip: Apple M…\" yazıyorsa Apple silicon'dur. Her dosya ve SHA-256 sağlama toplamı "}<a href="https://github.com/ops-universe-hq/career-ops/releases/latest" rel="noopener">sürüm sayfasında</a>{"; ya da "}<Link href="/docs/build-from-source/">kendin derleyebilirsin</Link>.</p>
           </div>
         </div>
         <div className="section-head" style={{"marginTop":"96px"}}>

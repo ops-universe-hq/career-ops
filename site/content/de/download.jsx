@@ -29,7 +29,7 @@ export default function Content() {
               <li>Builds für Apple Silicon (M-Serie) und Intel</li>
               <li>DMG zum Ziehen in den Programme-Ordner</li>
             </ul>
-            <div className="btn-row"><a className="btn btn-brand magnetic" href="https://github.com/AnkitParekh007/career-ops-desk/releases/latest/download/career-ops-desk-macos-apple-silicon.dmg">Apple Silicon (M1+)</a>{" "}<a className="btn btn-ghost" href="https://github.com/AnkitParekh007/career-ops-desk/releases/latest/download/career-ops-desk-macos-intel.dmg">Intel-Mac</a>{" "}<Link className="btn btn-ghost" href="/docs/install-macos/">Installationsanleitung</Link></div>
+            <div className="btn-row"><a className="btn btn-brand magnetic" href="https://github.com/ops-universe-hq/career-ops/releases/latest/download/career-ops-desk-macos-apple-silicon.dmg">Apple Silicon (M1+)</a>{" "}<a className="btn btn-ghost" href="https://github.com/ops-universe-hq/career-ops/releases/latest/download/career-ops-desk-macos-intel.dmg">Intel-Mac</a>{" "}<Link className="btn btn-ghost" href="/docs/install-macos/">Installationsanleitung</Link></div>
           </article>
           <article className="dl-card" data-os-card="windows">
             <span className="badge-me">Dein System</span>
@@ -44,13 +44,13 @@ export default function Content() {
               <li>3.3 MB großer Installer, installiert nur für dich, keine Administratorrechte nötig</li>
               <li>Lädt die WebView2-Runtime von Microsoft nach, falls sie fehlt</li>
             </ul>
-            <div className="btn-row"><a className="btn btn-brand magnetic" href="https://github.com/AnkitParekh007/career-ops-desk/releases/latest/download/career-ops-desk-windows-x64-setup.exe">Für Windows herunterladen</a>{" "}<Link className="btn btn-ghost" href="/docs/install-windows/">Installationsanleitung</Link></div>
+            <div className="btn-row"><a className="btn btn-brand magnetic" href="https://github.com/ops-universe-hq/career-ops/releases/latest/download/career-ops-desk-windows-x64-setup.exe">Für Windows herunterladen</a>{" "}<Link className="btn btn-ghost" href="/docs/install-windows/">Installationsanleitung</Link></div>
           </article>
         </div>
         <div className="callout" data-reveal="">
           <div>
             <p><strong>Frühe Vorschau.</strong>{" Die Installer sind noch nicht codesigniert, daher zeigen macOS und Windows beim ersten Öffnen der App eine Warnung. Die Installationsanleitungen zeigen, wie du sie umgehst."}</p>
-            <p>{"Du weißt nicht, welchen Mac du hast? Öffne das Apple-Menü → "}<strong>About This Mac</strong>{": „Chip: Apple M…“ bedeutet Apple Silicon. Jede Datei und ihre SHA-256-Prüfsumme findest du auf der "}<a href="https://github.com/AnkitParekh007/career-ops-desk/releases/latest" rel="noopener">Release-Seite</a>{", oder du kannst die App "}<Link href="/docs/build-from-source/">selbst bauen</Link>.</p>
+            <p>{"Du weißt nicht, welchen Mac du hast? Öffne das Apple-Menü → "}<strong>About This Mac</strong>{": „Chip: Apple M…“ bedeutet Apple Silicon. Jede Datei und ihre SHA-256-Prüfsumme findest du auf der "}<a href="https://github.com/ops-universe-hq/career-ops/releases/latest" rel="noopener">Release-Seite</a>{", oder du kannst die App "}<Link href="/docs/build-from-source/">selbst bauen</Link>.</p>
           </div>
         </div>
         <div className="section-head" style={{"marginTop":"96px"}}>

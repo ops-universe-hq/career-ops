@@ -29,7 +29,7 @@ export default function Content() {
               <li>Apple silicon (M-series) and Intel builds</li>
               <li>Drag-to-Applications DMG</li>
             </ul>
-            <div className="btn-row"><a className="btn btn-brand magnetic" href="https://github.com/AnkitParekh007/career-ops-desk/releases/latest/download/career-ops-desk-macos-apple-silicon.dmg">Apple silicon (M1+)</a>{" "}<a className="btn btn-ghost" href="https://github.com/AnkitParekh007/career-ops-desk/releases/latest/download/career-ops-desk-macos-intel.dmg">Intel Mac</a>{" "}<Link className="btn btn-ghost" href="/docs/install-macos/">Install guide</Link></div>
+            <div className="btn-row"><a className="btn btn-brand magnetic" href="https://github.com/ops-universe-hq/career-ops/releases/latest/download/career-ops-desk-macos-apple-silicon.dmg">Apple silicon (M1+)</a>{" "}<a className="btn btn-ghost" href="https://github.com/ops-universe-hq/career-ops/releases/latest/download/career-ops-desk-macos-intel.dmg">Intel Mac</a>{" "}<Link className="btn btn-ghost" href="/docs/install-macos/">Install guide</Link></div>
           </article>
           <article className="dl-card" data-os-card="windows">
             <span className="badge-me">Your system</span>
@@ -44,13 +44,13 @@ export default function Content() {
               <li>3.3 MB installer, installs just for you, no admin rights needed</li>
               <li>Fetches Microsoft's WebView2 runtime if it's missing</li>
             </ul>
-            <div className="btn-row"><a className="btn btn-brand magnetic" href="https://github.com/AnkitParekh007/career-ops-desk/releases/latest/download/career-ops-desk-windows-x64-setup.exe">Download for Windows</a>{" "}<Link className="btn btn-ghost" href="/docs/install-windows/">Install guide</Link></div>
+            <div className="btn-row"><a className="btn btn-brand magnetic" href="https://github.com/ops-universe-hq/career-ops/releases/latest/download/career-ops-desk-windows-x64-setup.exe">Download for Windows</a>{" "}<Link className="btn btn-ghost" href="/docs/install-windows/">Install guide</Link></div>
           </article>
         </div>
         <div className="callout" data-reveal="">
           <div>
             <p><strong>Early preview.</strong>{" The installers aren't code-signed yet, so macOS and Windows show a warning the first time you open the app. The install guides show how to get past it."}</p>
-            <p>{"Not sure which Mac you have? Open the Apple menu → "}<strong>About This Mac</strong>{": \"Chip: Apple M…\" means Apple silicon. Every file and its SHA-256 checksum is on the "}<a href="https://github.com/AnkitParekh007/career-ops-desk/releases/latest" rel="noopener">release page</a>{", or you can "}<Link href="/docs/build-from-source/">build it yourself</Link>.</p>
+            <p>{"Not sure which Mac you have? Open the Apple menu → "}<strong>About This Mac</strong>{": \"Chip: Apple M…\" means Apple silicon. Every file and its SHA-256 checksum is on the "}<a href="https://github.com/ops-universe-hq/career-ops/releases/latest" rel="noopener">release page</a>{", or you can "}<Link href="/docs/build-from-source/">build it yourself</Link>.</p>
           </div>
         </div>
         <div className="section-head" style={{"marginTop":"96px"}}>

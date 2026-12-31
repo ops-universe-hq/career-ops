@@ -9,7 +9,7 @@ export default function Content() {
       <div className="wrap">
         <p className="eyebrow" data-reveal="">{"Yol haritası ve değişiklik günlüğü"}</p>
         <h1 className="split"><span className="split-line"><span>Herkesin gözü önünde,</span></span><span className="split-line"><span><em>her seferinde bir kilometre taşı.</em></span></span></h1>
-        <p className="lede" data-reveal="" style={{"--i":"2"}}>{"Projenin bugün nerede olduğu ve sırada neyin olduğu burada. Ayrıntılı günlük ve test kanıtları için "}<a href="https://github.com/AnkitParekh007/career-ops-desk/blob/main/docs/status/LEAN-CHECKPOINT.md" rel="noopener">GitHub'daki kontrol noktasına</a> bak.</p>
+        <p className="lede" data-reveal="" style={{"--i":"2"}}>{"Projenin bugün nerede olduğu ve sırada neyin olduğu burada. Ayrıntılı günlük ve test kanıtları için "}<a href="https://github.com/ops-universe-hq/career-ops/blob/main/docs/status/LEAN-CHECKPOINT.md" rel="noopener">GitHub'daki kontrol noktasına</a> bak.</p>
       </div>
     </section>
     <section className="section" style={{"paddingTop":"0"}}>
@@ -39,7 +39,7 @@ export default function Content() {
             <span className="tl-tag">Yayımlandı · 0.1.0</span>
             <h3>İlk önizleme sürümü</h3>
             <ul>
-              <li>{"macOS (Apple silicon ve Intel) ve Windows yükleyicileri "}<a href="https://github.com/AnkitParekh007/career-ops-desk/releases/latest" rel="noopener">GitHub Releases</a>{" üzerinde, SHA-256 sağlama toplamlarıyla birlikte"}</li>
+              <li>{"macOS (Apple silicon ve Intel) ve Windows yükleyicileri "}<a href="https://github.com/ops-universe-hq/career-ops/releases/latest" rel="noopener">GitHub Releases</a>{" üzerinde, SHA-256 sağlama toplamlarıyla birlikte"}</li>
               <li>{"CI tarafından bir "}<code>desk-v*</code>{" etiketinden derlenip yayımlanıyor"}</li>
               <li>Şimdilik imzasız: kurulum rehberleri ilk seferde nasıl açılacağını gösteriyor</li>
             </ul>

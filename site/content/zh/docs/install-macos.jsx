@@ -23,7 +23,7 @@ export default function Content() {
     </ol>
     <p>{"这只需要做一次。在较旧的 macOS 版本上，你也可以按住 Control 键点击应用，然后选择 "}<strong>Open</strong>{"（打开）。"}</p>
     <div className="callout">
-      <p>{"只对你从本项目的 "}<a href="https://github.com/AnkitParekh007/career-ops-desk/releases" rel="noopener">GitHub Releases</a>{" 下载的副本，或你自己构建的副本这样操作。"}</p>
+      <p>{"只对你从本项目的 "}<a href="https://github.com/ops-universe-hq/career-ops/releases" rel="noopener">GitHub Releases</a>{" 下载的副本，或你自己构建的副本这样操作。"}</p>
     </div>
     <h2 id="git-on-macos">macOS 上的 git<a className="anchor" href="#git-on-macos" aria-label="链接到此节">#</a></h2>
     <p>{"career-ops 是通过 git 下载的。如果没有安装 git，“安装”步骤会提示你安装 Apple 的 "}<strong>Command Line Tools</strong>{"（命令行工具），其中包含 git。系统会弹出一个窗口，点击 "}<strong>Install</strong>{"，等待几分钟，然后点击 "}<strong>Check again</strong>。</p>

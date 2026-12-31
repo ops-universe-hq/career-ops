@@ -27,7 +27,7 @@ export default function Content() {
     <h2 id="builds">Derlemeler<a className="anchor" href="#builds" aria-label="Bu bölümün bağlantısı">#</a></h2>
     <p>Yükleyiciler bu herkese açık depodan GitHub Actions ile derlenir; bu yüzden iş akışını herkes okuyabilir. Kod imzalama (Apple notarizasyonu ve Windows Authenticode) zaten bağlandı ve sertifikalar eklenince devreye girecek.</p>
     <h2 id="reporting-a-problem">Sorun bildirmek<a className="anchor" href="#reporting-a-problem" aria-label="Bu bölümün bağlantısı">#</a></h2>
-    <p>{"Bir güvenlik sorunu mu buldun? Lütfen herkese açık bir issue yerine GitHub'ın "}<a href="https://github.com/AnkitParekh007/career-ops-desk/security/advisories/new" rel="noopener">özel güvenlik açığı bildirimini</a>{" kullan."}</p>
+    <p>{"Bir güvenlik sorunu mu buldun? Lütfen herkese açık bir issue yerine GitHub'ın "}<a href="https://github.com/ops-universe-hq/career-ops/security/advisories/new" rel="noopener">özel güvenlik açığı bildirimini</a>{" kullan."}</p>
     </>
   );
 }

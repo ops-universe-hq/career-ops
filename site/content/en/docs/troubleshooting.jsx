@@ -38,7 +38,7 @@ export default function Content() {
     <h2 id="start-fresh">Start fresh<a className="anchor" href="#start-fresh" aria-label="Link to this section">#</a></h2>
     <p>Quit the app and delete its app-data folder (<code>~/Library/Application Support/app.careerdesk.desktop</code>{" or "}<code>%APPDATA%\app.careerdesk.desktop</code>). Setup runs again next time. Your files folder isn't touched.</p>
     <h2 id="still-stuck">Still stuck?<a className="anchor" href="#still-stuck" aria-label="Link to this section">#</a></h2>
-    <p><a href="https://github.com/AnkitParekh007/career-ops-desk/issues/new" rel="noopener">Open an issue</a>{" with your OS, what you clicked, and the last 30 lines of "}<code>engine.log</code>. Remove anything personal first.</p>
+    <p><a href="https://github.com/ops-universe-hq/career-ops/issues/new" rel="noopener">Open an issue</a>{" with your OS, what you clicked, and the last 30 lines of "}<code>engine.log</code>. Remove anything personal first.</p>
     </>
   );
 }

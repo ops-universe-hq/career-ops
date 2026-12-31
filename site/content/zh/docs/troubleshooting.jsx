@@ -38,7 +38,7 @@ export default function Content() {
     <h2 id="start-fresh">从头开始<a className="anchor" href="#start-fresh" aria-label="链接到此节">#</a></h2>
     <p>退出应用，并删除它的应用数据文件夹（<code>~/Library/Application Support/app.careerdesk.desktop</code>{" 或 "}<code>%APPDATA%\app.careerdesk.desktop</code>）。下次启动时会重新运行设置。你的文件夹不会被动。</p>
     <h2 id="still-stuck">还是解决不了？<a className="anchor" href="#still-stuck" aria-label="链接到此节">#</a></h2>
-    <p><a href="https://github.com/AnkitParekh007/career-ops-desk/issues/new" rel="noopener">提交一个 issue</a>{"，附上你的操作系统、你点击了什么，以及 "}<code>engine.log</code>{" 的最后 30 行。请先删除其中的个人信息。"}</p>
+    <p><a href="https://github.com/ops-universe-hq/career-ops/issues/new" rel="noopener">提交一个 issue</a>{"，附上你的操作系统、你点击了什么，以及 "}<code>engine.log</code>{" 的最后 30 行。请先删除其中的个人信息。"}</p>
     </>
   );
 }
